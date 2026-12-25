@@ -41,4 +41,4 @@ Available in English, French, German, Italian, Portuguese and Spanish.
 ---
 
 Found a bug or have an idea? [Tell us](https://github.com/grosseisberg/atlas/issues).
-Atlas is free and open source ([GPL-3.0-or-later](LICENSE)). Want to build it yourself? See [Building Atlas](docs/BUILDING.md).
+Atlas is free and open source ([GPL-3.0-or-later](LICENSE)). The Atlas name and logo stand for this project; please use your own for modified versions. Want to build it yourself? See [Building Atlas](docs/BUILDING.md).

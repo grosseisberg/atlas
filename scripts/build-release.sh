@@ -33,6 +33,8 @@ if grep -aqF "$HOME/" target/release/atlas; then
     exit 1
 fi
 
+scripts/third-party-licenses.py target/release/third-party-licenses.txt
+
 case "$kind" in
     deb) cargo deb --no-build -p atlas-gtk ;;
     rpm) cargo generate-rpm -p crates/atlas-gtk ;;

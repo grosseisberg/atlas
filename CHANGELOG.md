@@ -6,6 +6,11 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.61.1] - 2026-12-25
+### Added
+- "About Atlas" names the developer and the copyright holders. The packages contain the
+  licenses of the open source libraries Atlas is built with, linked under "Legal".
+
 ## [0.61.0] - 2026-12-25
 The first public version of Atlas. It is a beta: it has been tried on few computers so far,
 so please [report](https://github.com/grosseisberg/atlas/issues) what does not work for you.

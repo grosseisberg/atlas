@@ -6,7 +6,7 @@ use atlas_core::i18n::{count_text, gettext, pgettext, tr};
 use atlas_core::updates::{Checked, Identities};
 use std::cell::RefCell;
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use atlas_core::AtlasError;
@@ -2594,14 +2594,32 @@ fn about_dialog() -> adw::AboutDialog {
         ))
         .website("https://github.com/grosseisberg/atlas")
         .issue_url("https://github.com/grosseisberg/atlas/issues")
+        .developer_name("Grosseisberg")
+        .copyright("© 2026 Grosseisberg and Atlas contributors")
         .license_type(gtk::License::Gpl30)
         .build();
+    // Only the packages carry this file; a source build has no such section.
+    if Path::new(THIRD_PARTY_LICENSES).exists() {
+        let link = format!("<a href=\"file://{THIRD_PARTY_LICENSES}\">{THIRD_PARTY_LICENSES}</a>");
+        dialog.add_legal_section(
+            gettext("Open Source Libraries"),
+            None,
+            gtk::License::Custom,
+            Some(&tr!(
+                "Atlas is built with open source libraries. Their licenses are in {0}",
+                link
+            )),
+        );
+    }
     if let Some(notes) = release_notes() {
         dialog.set_release_notes_version(atlas_core::VERSION);
         dialog.set_release_notes(&notes);
     }
     dialog
 }
+
+/// Written by `scripts/third-party-licenses.py` when a package is built.
+const THIRD_PARTY_LICENSES: &str = "/usr/share/doc/atlas/third-party-licenses.txt";
 
 /// The release notes of this version, from the bundled metainfo file.
 fn release_notes() -> Option<String> {

@@ -3,7 +3,7 @@
 # Distributed under the same license as Atlas.
 msgid ""
 msgstr ""
-"Project-Id-Version: Atlas 0.59.0\n"
+"Project-Id-Version: Atlas 0.61.1\n"
 "Report-Msgid-Bugs-To: https://github.com/grosseisberg/atlas/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -1332,6 +1332,14 @@ msgstr ""
 #: crates/atlas-gtk/src/app.rs:2592
 msgid ""
 "A minimalist app store for Flatpak, Snap and your distribution's packages, with an AppImage manager"
+msgstr ""
+
+#: crates/atlas-gtk/src/app.rs:2605
+msgid "Open Source Libraries"
+msgstr ""
+
+#: crates/atlas-gtk/src/app.rs:2608
+msgid "Atlas is built with open source libraries. Their licenses are in {0}"
 msgstr ""
 
 #: crates/atlas-gtk/src/appimage_detail.rs:163

@@ -18,8 +18,8 @@ scripts/build-release.sh deb
 sudo apt install ./target/debian/atlas_*_amd64.deb
 ```
 
-The script keeps the paths of your computer out of the program; plain `cargo deb` works
-too, but leaves them in.
+The script keeps the paths of your computer out of the program and adds the licenses of the
+libraries Atlas is built with (needs Python 3).
 
 ## Fedora package
 Needs libadwaita 1.5 or newer (tested on Fedora 45). The package is called

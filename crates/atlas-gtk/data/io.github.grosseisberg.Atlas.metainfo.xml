@@ -61,6 +61,11 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.61.1" date="2026-12-25">
+      <description>
+        <p>“About Atlas” now shows the licenses of the open source libraries Atlas is built with.</p>
+      </description>
+    </release>
     <release version="0.61.0" date="2026-12-25">
       <description>
         <p>The first public version of Atlas. It is a beta, so please report what does not work for you.</p>

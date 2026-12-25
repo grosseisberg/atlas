@@ -1342,6 +1342,14 @@ msgid ""
 "A minimalist app store for Flatpak, Snap and your distribution's packages, with an AppImage manager"
 msgstr "Una tienda de aplicaciones minimalista para Flatpak, Snap y los paquetes de su distribución, con gestor de AppImages"
 
+#: crates/atlas-gtk/src/app.rs:2605
+msgid "Open Source Libraries"
+msgstr "Bibliotecas de código abierto"
+
+#: crates/atlas-gtk/src/app.rs:2608
+msgid "Atlas is built with open source libraries. Their licenses are in {0}"
+msgstr "Atlas utiliza bibliotecas de código abierto. Sus licencias están en {0}"
+
 #: crates/atlas-gtk/src/appimage_detail.rs:163
 msgid ""
 "Used when the app starts from the app menu or from Atlas. Example arguments: --ozone-"

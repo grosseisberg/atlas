@@ -65,7 +65,7 @@ dependencies = [
 
 [[package]]
 name = "atlas-cli"
-version = "0.61.0"
+version = "0.61.1"
 dependencies = [
  "atlas-core",
  "rustix",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "atlas-core"
-version = "0.61.0"
+version = "0.61.1"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -104,7 +104,7 @@ dependencies = [
 
 [[package]]
 name = "atlas-gtk"
-version = "0.61.0"
+version = "0.61.1"
 dependencies = [
  "atlas-cli",
  "atlas-core",
@@ -119,7 +119,7 @@ dependencies = [
 
 [[package]]
 name = "atlas-i18n"
-version = "0.61.0"
+version = "0.61.1"
 dependencies = [
  "gettext",
  "proc-macro2",

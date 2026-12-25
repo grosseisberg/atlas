@@ -34,7 +34,7 @@ dev-screenshot = []
 [package.metadata.deb]
 name = "atlas"
 maintainer = "Grosseisberg <grosseisberg@users.noreply.github.com>"
-copyright = "2026, Grosseisberg"
+copyright = "2026, Grosseisberg and Atlas contributors"
 license-file = ["../../LICENSE", "0"]
 extended-description = """\
 A minimalist, fast app store for Linux. Atlas shows apps from Flatpak, Snap and APT \
@@ -50,6 +50,7 @@ assets = [
     ["data/atlas-update-check.service", "usr/lib/systemd/user/", "644"],
     ["data/io.github.grosseisberg.Atlas.service", "usr/share/dbus-1/services/", "644"],
     ["target/release/atlas", "usr/bin/", "755"],
+    ["target/release/third-party-licenses.txt", "usr/share/doc/atlas/", "644"],
     ["../atlas-cli/data/atlas.bash", "usr/share/bash-completion/completions/atlas", "644"],
     ["../atlas-cli/data/_atlas", "usr/share/zsh/vendor-completions/", "644"],
     ["../atlas-cli/data/atlas.fish", "usr/share/fish/vendor_completions.d/", "644"],
@@ -81,6 +82,7 @@ assets = [
     { source = "data/atlas-update-check.service", dest = "/usr/lib/systemd/user/", mode = "644" },
     { source = "data/io.github.grosseisberg.Atlas.service", dest = "/usr/share/dbus-1/services/", mode = "644" },
     { source = "target/release/atlas", dest = "/usr/bin/", mode = "755" },
+    { source = "target/release/third-party-licenses.txt", dest = "/usr/share/doc/atlas/", mode = "644" },
     { source = "../atlas-cli/data/atlas.bash", dest = "/usr/share/bash-completion/completions/atlas", mode = "644" },
     { source = "../atlas-cli/data/_atlas", dest = "/usr/share/zsh/site-functions/", mode = "644" },
     { source = "../atlas-cli/data/atlas.fish", dest = "/usr/share/fish/vendor_completions.d/", mode = "644" },
