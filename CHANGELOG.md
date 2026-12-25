@@ -6,6 +6,19 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.61.2] - 2026-12-25
+Welcome to the first public beta of Atlas, one app store for all your Linux apps:
+
+- Flatpak, Snap, APT and RPM apps in one list, in the format you prefer.
+- Search that finds the right app, even with typos.
+- Updates for your apps, your system and Atlas itself on one page.
+- AppImages in your app menu, updated and removed like any other app.
+
+Found a problem? Please [tell us](https://github.com/grosseisberg/atlas/issues).
+
+### Changed
+- "What's New" introduces Atlas to new users.
+
 ## [0.61.1] - 2026-12-25
 ### Added
 - "About Atlas" names the developer and the copyright holders. The packages contain the

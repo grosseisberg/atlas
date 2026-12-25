@@ -61,6 +61,18 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.61.2" date="2026-12-25">
+      <description>
+        <p>Welcome to the first public beta of Atlas!</p>
+        <ul>
+          <li>Flatpak, Snap, APT and RPM apps in one list, in the format you prefer.</li>
+          <li>Search that finds the right app, even with typos.</li>
+          <li>Updates for your apps, your system and Atlas itself on one page.</li>
+          <li>AppImages in your app menu, updated and removed like any other app.</li>
+        </ul>
+        <p>Found a problem? Please tell us on GitHub.</p>
+      </description>
+    </release>
     <release version="0.61.1" date="2026-12-25">
       <description>
         <p>“About Atlas” now shows the licenses of the open source libraries Atlas is built with.</p>
