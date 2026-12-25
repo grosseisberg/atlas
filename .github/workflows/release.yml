@@ -10,8 +10,6 @@ permissions:
 
 jobs:
   build:
-    # Nobody can download from a private repository.
-    if: ${{ !github.event.repository.private }}
     # The oldest supported system (ADR-057); the program also runs on Fedora.
     runs-on: ubuntu-24.04
     steps:
