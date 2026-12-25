@@ -6,7 +6,7 @@
 
 **All your Linux apps. One beautiful store.**
 
-Flatpak, Snap, APT and RPM together in one fast, simple app.
+Flatpak, Snap, APT, RPM and AppImages together in one fast, simple app.
 
 ### [Download](https://github.com/grosseisberg/atlas/releases/latest)
 
@@ -19,9 +19,9 @@ Atlas is in beta. If something does not work, please [tell us](https://github.co
 ## Why Atlas?
 
 - **One store for every format.** Atlas picks the format you prefer, and you can always switch.
+- **AppImages, finally at home.** Add them to your app menu, update and remove them like any other app.
 - **Search that understands you.** Instant results, even with typos.
 - **Update everything together.** Your apps and your system, on one page.
-- **AppImages, finally at home.** Add them to your app menu, update and remove them like any other app.
 - **Loves the terminal too.** `atlas install gimp` just works.
 
 <p align="center">
