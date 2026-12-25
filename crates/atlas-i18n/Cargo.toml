@@ -1,0 +1,21 @@
+[package]
+name = "atlas-i18n"
+description = "Build-time gettext tools for Atlas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+rspolib = "0.2"
+
+[dev-dependencies]
+gettext = "0.4"
+proc-macro2 = { version = "1", features = ["span-locations"] }
+syn = "2"
+
+[[example]]
+name = "extract"
+test = true

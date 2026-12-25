@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/atlas-cli", "crates/atlas-core", "crates/atlas-gtk", "crates/atlas-i18n"]
+
+[workspace.package]
+version = "0.61.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/grosseisberg/atlas"
+rust-version = "1.85"
+
+# Smaller, faster release binary (the .deb ships it); debug builds are unaffected.
+[profile.release]
+lto = true
+codegen-units = 1

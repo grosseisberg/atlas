@@ -1,0 +1,7 @@
+{
+  "version": "0.59.0",
+  "packages": [
+    {"name": "atlas_0.59.0-1_amd64.deb", "arch": "x86_64", "size": 4, "sha256": "dae45e9c4c5641b0e8a58b6c3f0de0dd946b9ac47502cc45ef451f3119ebacd7"},
+    {"name": "atlas-store-0.59.0-1.x86_64.rpm", "arch": "x86_64", "size": 4, "sha256": "1b940bb6e556353793023b99890a7d4f68f9d855967ceda5e61203ce9b962715"}
+  ]
+}

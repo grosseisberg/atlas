@@ -1,0 +1,33 @@
+[package]
+name = "atlas-core"
+description = "Core logic for Atlas: backends, catalog merging, search and configuration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+aws-lc-rs = { version = "1.20.0", default-features = false, features = ["aws-lc-sys"] }
+backhand = { version = "0.23", default-features = false, features = ["xz", "gzip", "zstd"] }
+base64 = "0.23.1"
+flate2 = "1.1.11"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+gettext = "0.4.0"
+libloading = "0.8.9"
+md4 = "0.11"
+quick-xml = "0.41.0"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "http2", "system-proxy"] }
+rustix = { version = "1.1.6", features = ["fs", "pty", "termios"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha1 = "0.11.0"
+tar = { version = "0.4.46", default-features = false }
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["fs", "io-util", "macros", "net", "process", "rt", "sync", "time"] }
+toml = "1.2.3"
+toml_edit = "0.25.22"
+zbus = { version = "5.13.2", default-features = false, features = ["tokio"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

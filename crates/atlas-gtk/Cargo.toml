@@ -1,0 +1,107 @@
+[package]
+name = "atlas-gtk"
+description = "Minimalist app store for Flatpak, Snap, APT and RPM"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# relm4 0.11 needs Rust 1.93; atlas-core keeps the workspace MSRV (ADR-011).
+rust-version = "1.93"
+
+[[bin]]
+name = "atlas"
+path = "src/main.rs"
+
+[dependencies]
+atlas-cli = { path = "../atlas-cli" }
+atlas-core = { path = "../atlas-core" }
+gio-unix = "0.22"
+libc = "0.2"
+linkify = "0.10"
+pulldown-cmark = { version = "0.13", default-features = false }
+relm4 = { version = "0.11.0", features = ["libadwaita", "gnome_46"] }
+tokio = { version = "1.54.2", default-features = false, features = ["sync", "macros"] }
+
+[build-dependencies]
+atlas-i18n = { path = "../atlas-i18n" }
+
+[features]
+# Development aid: `ATLAS_SCREENSHOT=out.png [ATLAS_QUERY=text] cargo run -p atlas-gtk
+# --features dev-screenshot` saves the window as PNG after loading, then quits.
+dev-screenshot = []
+
+# `cargo deb -p atlas-gtk` builds a Debian package (ADR-025).
+[package.metadata.deb]
+name = "atlas"
+maintainer = "Grosseisberg <grosseisberg@users.noreply.github.com>"
+copyright = "2026, Grosseisberg"
+license-file = ["../../LICENSE", "0"]
+extended-description = """\
+A minimalist, fast app store for Linux. Atlas shows apps from Flatpak, Snap and APT \
+in one list, lets you choose the preferred format, and adds downloaded AppImages \
+to the app menu."""
+section = "admin"
+priority = "optional"
+depends = "$auto"
+recommends = "flatpak, packagekit, snapd"
+maintainer-scripts = "data/maintainer"
+assets = [
+    ["data/atlas-update-check.timer", "usr/lib/systemd/user/", "644"],
+    ["data/atlas-update-check.service", "usr/lib/systemd/user/", "644"],
+    ["data/io.github.grosseisberg.Atlas.service", "usr/share/dbus-1/services/", "644"],
+    ["target/release/atlas", "usr/bin/", "755"],
+    ["../atlas-cli/data/atlas.bash", "usr/share/bash-completion/completions/atlas", "644"],
+    ["../atlas-cli/data/_atlas", "usr/share/zsh/vendor-completions/", "644"],
+    ["../atlas-cli/data/atlas.fish", "usr/share/fish/vendor_completions.d/", "644"],
+    ["../atlas-cli/data/atlas.1", "usr/share/man/man1/", "644"],
+    ["data/io.github.grosseisberg.Atlas.desktop", "usr/share/applications/", "644"],
+    ["data/io.github.grosseisberg.Atlas.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["data/icons/hicolor/scalable/apps/io.github.grosseisberg.Atlas.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/icons/hicolor/symbolic/apps/io.github.grosseisberg.Atlas-symbolic.svg", "usr/share/icons/hicolor/symbolic/apps/", "644"],
+    ["data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-gnome.svg", "usr/share/icons/hicolor/scalable/status/", "644"],
+    ["data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-freedesktop.svg", "usr/share/icons/hicolor/scalable/status/", "644"],
+    ["data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-generic.svg", "usr/share/icons/hicolor/scalable/status/", "644"],
+    ["data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.snap-core.svg", "usr/share/icons/hicolor/scalable/status/", "644"],
+    ["data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.system-updates.svg", "usr/share/icons/hicolor/scalable/status/", "644"],
+]
+
+# `cargo generate-rpm -p crates/atlas-gtk` builds a Fedora package (ADR-053)
+# from an existing release build.
+[package.metadata.generate-rpm]
+# Fedora's `atlas` is a linear algebra library with a higher version.
+name = "atlas-store"
+summary = "Minimalist app store for Flatpak, Snap and RPM"
+vendor = "Grosseisberg"
+# The automatic mode lists the build machine's indirect libraries too.
+auto-req = "disabled"
+post_install_script = "data/maintainer/postinst"
+pre_uninstall_script = "data/maintainer/prerm"
+assets = [
+    { source = "data/atlas-update-check.timer", dest = "/usr/lib/systemd/user/", mode = "644" },
+    { source = "data/atlas-update-check.service", dest = "/usr/lib/systemd/user/", mode = "644" },
+    { source = "data/io.github.grosseisberg.Atlas.service", dest = "/usr/share/dbus-1/services/", mode = "644" },
+    { source = "target/release/atlas", dest = "/usr/bin/", mode = "755" },
+    { source = "../atlas-cli/data/atlas.bash", dest = "/usr/share/bash-completion/completions/atlas", mode = "644" },
+    { source = "../atlas-cli/data/_atlas", dest = "/usr/share/zsh/site-functions/", mode = "644" },
+    { source = "../atlas-cli/data/atlas.fish", dest = "/usr/share/fish/vendor_completions.d/", mode = "644" },
+    { source = "../atlas-cli/data/atlas.1", dest = "/usr/share/man/man1/", mode = "644", doc = true },
+    { source = "data/fedora/io.github.grosseisberg.Atlas.desktop", dest = "/usr/share/applications/", mode = "644" },
+    { source = "data/io.github.grosseisberg.Atlas.metainfo.xml", dest = "/usr/share/metainfo/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/apps/io.github.grosseisberg.Atlas.svg", dest = "/usr/share/icons/hicolor/scalable/apps/", mode = "644" },
+    { source = "data/icons/hicolor/symbolic/apps/io.github.grosseisberg.Atlas-symbolic.svg", dest = "/usr/share/icons/hicolor/symbolic/apps/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-gnome.svg", dest = "/usr/share/icons/hicolor/scalable/status/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-freedesktop.svg", dest = "/usr/share/icons/hicolor/scalable/status/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.platform-generic.svg", dest = "/usr/share/icons/hicolor/scalable/status/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.snap-core.svg", dest = "/usr/share/icons/hicolor/scalable/status/", mode = "644" },
+    { source = "data/icons/hicolor/scalable/status/io.github.grosseisberg.Atlas.system-updates.svg", dest = "/usr/share/icons/hicolor/scalable/status/", mode = "644" },
+]
+
+[package.metadata.generate-rpm.requires]
+glibc = ">= 2.39"
+gtk4 = "*"
+libadwaita = ">= 1.5"
+rpm = "*"
+
+[package.metadata.generate-rpm.recommends]
+flatpak = "*"
+PackageKit = "*"

@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically check for available Atlas updates
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

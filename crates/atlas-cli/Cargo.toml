@@ -1,0 +1,15 @@
+[package]
+name = "atlas-cli"
+description = "Command line interface of Atlas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+atlas-core = { path = "../atlas-core" }
+rustix = { version = "1.1.6", features = ["stdio", "termios"] }
+tokio = { version = "1.54.2", features = ["macros", "process", "rt-multi-thread", "signal", "sync", "time"] }
+toml = "1.2.3"
+unicode-width = "0.2.3"

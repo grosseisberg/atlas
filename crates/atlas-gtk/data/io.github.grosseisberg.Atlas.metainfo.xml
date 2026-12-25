@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.grosseisberg.Atlas</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Atlas</name>
+  <summary>Install Flatpak, Snap, APT and RPM apps from one place</summary>
+  <summary xml:lang="de">Flatpak-, Snap-, APT- und RPM-Anwendungen an einem Ort installieren</summary>
+  <summary xml:lang="fr">Installer des applications Flatpak, Snap, APT et RPM au même endroit</summary>
+  <summary xml:lang="it">Installa applicazioni Flatpak, Snap, APT e RPM da un unico posto</summary>
+  <summary xml:lang="pt">Instalar aplicações Flatpak, Snap, APT e RPM num só lugar</summary>
+  <developer id="io.github.grosseisberg">
+    <name>Grosseisberg</name>
+  </developer>
+  <description>
+    <p>
+      Atlas is a minimalist, fast app store for Linux. It shows apps from Flatpak,
+      Snap, APT and RPM in one list and lets you choose the format you prefer.
+    </p>
+    <p xml:lang="de">Atlas ist ein schneller, minimalistischer Software-Shop für Linux. Er zeigt Flatpak-, Snap-, APT- und RPM-Anwendungen in einer Liste an und lässt Sie das bevorzugte Format wählen.</p>
+    <p xml:lang="fr">Atlas est une logithèque minimaliste et rapide pour Linux. Elle regroupe les applications Flatpak, Snap, APT et RPM dans une même liste et vous laisse choisir votre format préféré.</p>
+    <p xml:lang="it">Atlas è un negozio di applicazioni veloce e minimalista per Linux. Mostra le applicazioni Flatpak, Snap, APT e RPM in un unico elenco e ti permette di scegliere il formato che preferisci.</p>
+    <p xml:lang="pt">O Atlas é uma loja de aplicações minimalista e rápida para Linux. Reúne as aplicações Flatpak, Snap, APT e RPM numa única lista e permite escolher o formato que preferir.</p>
+    <ul>
+      <li>One entry per app, even when it is available in several formats</li>
+      <li xml:lang="de">Ein Eintrag pro Anwendung, auch bei mehreren verfügbaren Formaten</li>
+      <li xml:lang="fr">Une seule entrée par application, même si elle existe en plusieurs formats</li>
+      <li xml:lang="it">Una sola voce per applicazione, anche se disponibile in più formati</li>
+      <li xml:lang="pt">Uma entrada por aplicação, mesmo quando está disponível em vários formatos</li>
+      <li>Typo-tolerant search</li>
+      <li xml:lang="de">Suche mit Tippfehlertoleranz</li>
+      <li xml:lang="fr">Recherche tolérant les fautes de frappe</li>
+      <li xml:lang="it">Ricerca che tollera gli errori di battitura</li>
+      <li xml:lang="pt">Pesquisa tolerante a erros de digitação</li>
+      <li>Updates for all formats on one page</li>
+      <li xml:lang="de">Aktualisierungen für alle Formate auf einer Seite</li>
+      <li xml:lang="fr">Mises à jour de tous les formats sur une seule page</li>
+      <li xml:lang="it">Aggiornamenti per tutti i formati in un’unica pagina</li>
+      <li xml:lang="pt">Atualizações de todos os formatos numa só página</li>
+      <li>Add downloaded AppImages to the app menu, update and remove them</li>
+      <li xml:lang="de">Heruntergeladene AppImages zum Anwendungsmenü hinzufügen, aktualisieren und entfernen</li>
+      <li xml:lang="fr">Ajouter les AppImages téléchargées au menu des applications, les mettre à jour et les retirer</li>
+      <li xml:lang="it">Aggiungi le AppImage scaricate al menu delle applicazioni, aggiornale e rimuovile</li>
+      <li xml:lang="pt">Adicionar os AppImages transferidos ao menu de aplicações, atualizá-los e removê-los</li>
+      <li>Ranking preferences, for example Snap before Flatpak</li>
+      <li xml:lang="de">Reihenfolge der Formate festlegen, etwa Snap vor Flatpak</li>
+      <li xml:lang="fr">Choisir l’ordre de priorité des formats, par exemple Snap avant Flatpak</li>
+      <li xml:lang="it">Scegli la priorità dei formati, ad esempio Snap prima di Flatpak</li>
+      <li xml:lang="pt">Escolher a prioridade dos formatos, por exemplo, Snap antes de Flatpak</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.grosseisberg.Atlas.desktop</launchable>
+  <provides>
+    <binary>atlas</binary>
+  </provides>
+  <url type="homepage">https://github.com/grosseisberg/atlas</url>
+  <url type="bugtracker">https://github.com/grosseisberg/atlas/issues</url>
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.61.0" date="2026-12-25">
+      <description>
+        <p>The first public version of Atlas. It is a beta, so please report what does not work for you.</p>
+      </description>
+    </release>
+  </releases>
+</component>

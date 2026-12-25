@@ -1,0 +1,1915 @@
+# Italian translations for Atlas.
+# Copyright (C) 2026 Atlas contributors
+# This file is distributed under the same license as the Atlas project.
+# Atlas contributors, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atlas 0.45.0\n"
+"Report-Msgid-Bugs-To: https://github.com/grosseisberg/atlas/issues\n"
+"POT-Creation-Date: 2026-12-21 21:52+0300\n"
+"PO-Revision-Date: 2026-12-21 23:40+0300\n"
+"Last-Translator: Atlas contributors\n"
+"Language: it\n"
+"Language-Team: Italian\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Atlas-Language-Name: Italiano\n"
+
+#: crates/atlas-cli/src/appimage.rs:22
+#: crates/atlas-cli/src/appimage.rs:28
+#: crates/atlas-cli/src/appimage.rs:46
+#: crates/atlas-cli/src/args.rs:350
+msgid "Unexpected argument: {0}"
+msgstr "Argomento inatteso: {0}"
+
+#: crates/atlas-cli/src/appimage.rs:25
+#: crates/atlas-cli/src/args.rs:346
+msgid "Something is missing"
+msgstr "Manca qualcosa"
+
+#: crates/atlas-cli/src/appimage.rs:63
+msgid "{0} changed"
+msgstr "{0} modificato"
+
+#: crates/atlas-cli/src/appimage.rs:77
+msgid "Not set"
+msgstr "Non impostato"
+
+#: crates/atlas-cli/src/appimage.rs:89
+#: crates/atlas-gtk/src/present.rs:401
+msgid "Not in the app menu"
+msgstr "Assente dal menu delle applicazioni"
+
+#: crates/atlas-cli/src/appimage.rs:112
+#: crates/atlas-gtk/src/appimage_detail.rs:491
+#: crates/atlas-gtk/src/present.rs:320
+msgid "Version"
+msgstr "Versione"
+
+#: crates/atlas-cli/src/appimage.rs:113
+#: crates/atlas-gtk/src/present.rs:327
+msgid "Package"
+msgstr "Pacchetto"
+
+#: crates/atlas-cli/src/appimage.rs:114
+#: crates/atlas-gtk/src/appimage_detail.rs:510
+msgid "File"
+msgstr "File"
+
+#: crates/atlas-cli/src/appimage.rs:115
+#: crates/atlas-gtk/src/appimage_detail.rs:498
+msgid "Size"
+msgstr "Dimensione"
+
+#: crates/atlas-cli/src/appimage.rs:116
+#: crates/atlas-gtk/src/app.rs:1649
+#: crates/atlas-gtk/src/appimage_detail.rs:531
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+#: crates/atlas-cli/src/appimage.rs:118
+#: crates/atlas-gtk/src/appimage_detail.rs:599
+msgid "Command Line Arguments"
+msgstr "Argomenti della riga di comando"
+
+#: crates/atlas-cli/src/appimage.rs:122
+#: crates/atlas-gtk/src/appimage_detail.rs:609
+msgid "Environment Variables"
+msgstr "Variabili d’ambiente"
+
+#: crates/atlas-cli/src/appimage.rs:176
+msgid "{0} is not a NAME=value variable"
+msgstr "{0} non è una variabile NOME=valore"
+
+#: crates/atlas-cli/src/args.rs:73
+msgid "Use only this package format"
+msgstr "Usa solo questo formato di pacchetto"
+
+#: crates/atlas-cli/src/args.rs:75
+msgid "Use only AppImages"
+msgstr "Usa solo le AppImage"
+
+#: crates/atlas-cli/src/args.rs:76
+msgid "Do not ask for confirmation"
+msgstr "Non chiedere conferma"
+
+#: crates/atlas-cli/src/args.rs:77
+msgid "Only list updates, install nothing"
+msgstr "Elenca solo gli aggiornamenti, senza installare nulla"
+
+#: crates/atlas-cli/src/args.rs:78
+msgid "Show at most this many results"
+msgstr "Mostra al massimo questo numero di risultati"
+
+#: crates/atlas-cli/src/args.rs:79
+msgid "Keep the file of a removed AppImage"
+msgstr "Conserva il file di un’AppImage rimossa"
+
+#: crates/atlas-cli/src/args.rs:80
+msgid "Go back to the default"
+msgstr "Torna al valore predefinito"
+
+#: crates/atlas-cli/src/args.rs:105
+msgid "Search the store"
+msgstr "Cerca nello store"
+
+#: crates/atlas-cli/src/args.rs:113
+msgid "Show the details and permissions of an app"
+msgstr "Mostra i dettagli e i permessi di un’app"
+
+#: crates/atlas-cli/src/args.rs:121
+msgid "Install apps, package files or AppImages"
+msgstr "Installa app, file di pacchetto o AppImage"
+
+#: crates/atlas-cli/src/args.rs:129
+msgid "Remove installed apps"
+msgstr "Rimuovi le app installate"
+
+#: crates/atlas-cli/src/args.rs:145
+msgid "Update everything, or only the named apps"
+msgstr "Aggiorna tutto o solo le app indicate"
+
+#: crates/atlas-cli/src/args.rs:160
+msgid "List installed apps"
+msgstr "Elenca le app installate"
+
+#: crates/atlas-cli/src/args.rs:168
+msgid "Open an installed app"
+msgstr "Apri un’app installata"
+
+#: crates/atlas-cli/src/args.rs:176
+msgid "Show picks and popular apps, or a category"
+msgstr "Mostra le app scelte e popolari o una categoria"
+
+#: crates/atlas-cli/src/args.rs:184
+msgid "Remove Flatpak runtimes nothing uses"
+msgstr "Rimuovi i runtime Flatpak che nessuno usa"
+
+#: crates/atlas-cli/src/args.rs:192
+msgid "List AppImages, or set their update source and launch options"
+msgstr "Elenca le AppImage o imposta l’origine degli aggiornamenti e le opzioni di avvio"
+
+#: crates/atlas-cli/src/args.rs:200
+msgid "Show or change the settings"
+msgstr "Mostra o modifica le impostazioni"
+
+#: crates/atlas-cli/src/args.rs:208
+msgid "Show this help"
+msgstr "Mostra questo aiuto"
+
+#: crates/atlas-cli/src/args.rs:216
+msgid "Show the version"
+msgstr "Mostra la versione"
+
+#: crates/atlas-cli/src/args.rs:313
+msgid "Unknown option: {0}"
+msgstr "Opzione sconosciuta: {0}"
+
+#: crates/atlas-cli/src/args.rs:324
+msgid "Choose only one format"
+msgstr "Scegli un solo formato"
+
+#: crates/atlas-cli/src/args.rs:336
+msgid "{0} needs a number above zero"
+msgstr "{0} richiede un numero maggiore di zero"
+
+#: crates/atlas-cli/src/args.rs:358
+#: crates/atlas-cli/src/help.rs:17
+#: crates/atlas-cli/src/help.rs:33
+msgid "Usage: {0}"
+msgstr "Uso: {0}"
+
+#: crates/atlas-cli/src/args.rs:362
+#: crates/atlas-cli/src/lib.rs:149
+msgid "Unknown command: {0}"
+msgstr "Comando sconosciuto: {0}"
+
+#: crates/atlas-cli/src/args.rs:370
+msgid "Did you mean “{0}”?"
+msgstr "Intendevi «{0}»?"
+
+#: crates/atlas-cli/src/args.rs:371
+msgid "“{0}” lists every command"
+msgstr "«{0}» elenca tutti i comandi"
+
+#: crates/atlas-cli/src/change.rs:64
+msgid "Install {n} app?"
+msgid_plural "Install {n} apps?"
+msgstr[0] "Installare {n} app?"
+msgstr[1] "Installare {n} app?"
+
+#: crates/atlas-cli/src/change.rs:97
+msgid "{0} is already installed ({1})"
+msgstr "{0} è già installato ({1})"
+
+#: crates/atlas-cli/src/change.rs:130
+#: crates/atlas-gtk/src/app.rs:1902
+msgid "{0} files cannot be installed on this system"
+msgstr "I file {0} non possono essere installati su questo sistema"
+
+#: crates/atlas-cli/src/change.rs:139
+#: crates/atlas-cli/src/change.rs:164
+#: crates/atlas-gtk/src/package_file.rs:127
+msgid "Install {0}?"
+msgstr "Installare {0}?"
+
+#: crates/atlas-cli/src/change.rs:156
+#: crates/atlas-gtk/src/present.rs:235
+msgid "Reading…"
+msgstr "Lettura…"
+
+#: crates/atlas-cli/src/change.rs:201
+msgid "{0} is part of the system and cannot be removed"
+msgstr "{0} fa parte del sistema e non può essere rimosso"
+
+#: crates/atlas-cli/src/change.rs:221
+msgid "Remove {n} app?"
+msgid_plural "Remove {n} apps?"
+msgstr[0] "Rimuovere {n} app?"
+msgstr[1] "Rimuovere {n} app?"
+
+#: crates/atlas-cli/src/change.rs:249
+msgid "Checking which other packages are affected…"
+msgstr "Controllo degli altri pacchetti interessati…"
+
+#: crates/atlas-cli/src/change.rs:259
+msgid "Could not check which other packages {0} takes along: {1}"
+msgstr "Impossibile verificare quali altri pacchetti vengono rimossi con {0}: {1}"
+
+#: crates/atlas-cli/src/change.rs:289
+msgid "“{0}” installs them"
+msgstr "«{0}» li installa"
+
+#: crates/atlas-cli/src/change.rs:310
+#: crates/atlas-gtk/src/updates.rs:195
+msgid "Restart your computer to finish installing updates"
+msgstr "Riavvia il computer per completare l’installazione degli aggiornamenti"
+
+#: crates/atlas-cli/src/change.rs:327
+#: crates/atlas-gtk/src/present.rs:467
+#: crates/atlas-gtk/src/updates.rs:321
+#: crates/atlas-gtk/src/updates.rs:334
+#: crates/atlas-gtk/src/updates.rs:379
+msgid "Checking for updates…"
+msgstr "Ricerca di aggiornamenti…"
+
+#: crates/atlas-cli/src/change.rs:379
+#: crates/atlas-cli/src/change.rs:385
+#: crates/atlas-cli/src/change.rs:403
+#: crates/atlas-core/src/text.rs:187
+msgid "Could not check {0} updates"
+msgstr "Impossibile verificare gli aggiornamenti per {0}"
+
+#: crates/atlas-cli/src/change.rs:418
+#: crates/atlas-cli/src/jobs.rs:190
+msgid "{0} is up to date"
+msgstr "{0} è aggiornato"
+
+#: crates/atlas-cli/src/change.rs:432
+msgid "Everything is up to date"
+msgstr "È tutto aggiornato"
+
+#: crates/atlas-cli/src/change.rs:442
+msgid "Nothing to clean up"
+msgstr "Niente da ripulire"
+
+#: crates/atlas-cli/src/change.rs:447
+#: crates/atlas-gtk/src/detail.rs:424
+msgid "Remove {0}?"
+msgstr "Rimuovere {0}?"
+
+#: crates/atlas-cli/src/change.rs:448
+#: crates/atlas-core/src/text.rs:19
+msgid "Removing"
+msgstr "Rimozione"
+
+#: crates/atlas-cli/src/change.rs:452
+#: crates/atlas-core/src/text.rs:70
+msgid "{0} removed"
+msgstr "Rimozione di {0} completata"
+
+#: crates/atlas-cli/src/change.rs:542
+#: crates/atlas-gtk/src/app.rs:892
+#: crates/atlas-gtk/src/app.rs:1243
+#: crates/atlas-gtk/src/updates.rs:537
+msgid "System Updates"
+msgstr "Aggiornamenti di sistema"
+
+#: crates/atlas-cli/src/change.rs:579
+#: crates/atlas-gtk/src/app.rs:893
+msgid "{n} package"
+msgid_plural "{n} packages"
+msgstr[0] "{n} pacchetto"
+msgstr[1] "{n} pacchetti"
+
+#: crates/atlas-cli/src/help.rs:19
+msgid "Without a command, Atlas opens its window."
+msgstr "Senza un comando, Atlas apre la sua finestra."
+
+#: crates/atlas-cli/src/help.rs:20
+msgid "“{0}” explains a command, “{1}” everything."
+msgstr "«{0}» spiega un comando, «{1}» tutto."
+
+#: crates/atlas-cli/src/jobs.rs:83
+msgid "{0} of {1} failed"
+msgstr "{0} su {1} non riusciti"
+
+#: crates/atlas-cli/src/jobs.rs:106
+msgid "Cannot stop now: {0}"
+msgstr "Impossibile fermarsi ora: {0}"
+
+#: crates/atlas-cli/src/lib.rs:75
+msgid "Nothing was changed"
+msgstr "Non è stato modificato nulla"
+
+#: crates/atlas-cli/src/lib.rs:192
+msgid "{0} is switched off in the settings (formats.disabled)"
+msgstr "{0} è disattivato nelle impostazioni (formats.disabled)"
+
+#: crates/atlas-cli/src/lib.rs:217
+msgid "Loading apps…"
+msgstr "Caricamento delle app…"
+
+#: crates/atlas-cli/src/lib.rs:259
+msgid "Cannot ask for confirmation here; add {0} to agree"
+msgstr "Qui non è possibile chiedere conferma; aggiungi {0} per accettare"
+
+#: crates/atlas-cli/src/lib.rs:273
+msgid "{0} is hidden because its publisher is not verified (formats.only_verified)"
+msgstr "{0} è nascosto perché il suo editore non è verificato (formats.only_verified)"
+
+#: crates/atlas-cli/src/lib.rs:278
+msgid "No app found for “{0}”"
+msgstr "Nessuna app trovata per «{0}»"
+
+#: crates/atlas-cli/src/lib.rs:285
+msgid "{0} is not installed"
+msgstr "{0} non è installato"
+
+#: crates/atlas-cli/src/query.rs:116
+#: crates/atlas-gtk/src/permissions.rs:75
+msgid "Checking permissions…"
+msgstr "Verifica dei permessi…"
+
+#: crates/atlas-cli/src/query.rs:185
+msgid "Publisher"
+msgstr "Editore"
+
+#: crates/atlas-cli/src/query.rs:186
+#: crates/atlas-gtk/src/present.rs:321
+msgid "License"
+msgstr "Licenza"
+
+#: crates/atlas-cli/src/query.rs:188
+#: crates/atlas-gtk/src/present.rs:323
+msgid "Download Size"
+msgstr "Dimensione dello scaricamento"
+
+#: crates/atlas-cli/src/query.rs:191
+#: crates/atlas-gtk/src/detail.rs:564
+msgid "Homepage"
+msgstr "Sito web"
+
+#: crates/atlas-cli/src/query.rs:194
+#: crates/atlas-gtk/src/appimage_detail.rs:629
+#: crates/atlas-gtk/src/detail.rs:857
+msgid "Permissions"
+msgstr "Permessi"
+
+#: crates/atlas-cli/src/query.rs:285
+#: crates/atlas-gtk/src/present.rs:100
+msgid "Editors’ Picks"
+msgstr "Scelte della redazione"
+
+#: crates/atlas-cli/src/query.rs:286
+#: crates/atlas-gtk/src/present.rs:101
+msgid "Popular"
+msgstr "Popolari"
+
+#: crates/atlas-cli/src/query.rs:287
+#: crates/atlas-gtk/src/present.rs:102
+msgid "Trending"
+msgstr "Di tendenza"
+
+#: crates/atlas-cli/src/query.rs:307
+#: crates/atlas-gtk/src/present.rs:326
+msgid "Categories"
+msgstr "Categorie"
+
+#: crates/atlas-cli/src/query.rs:333
+msgid "{0} has no window to open; it is used in the terminal"
+msgstr "{0} non ha una finestra; si usa nel terminale"
+
+#: crates/atlas-cli/src/query.rs:338
+#: crates/atlas-gtk/src/appimages.rs:940
+#: crates/atlas-gtk/src/appimages.rs:953
+msgid "{0} could not be started"
+msgstr "Impossibile avviare {0}"
+
+#: crates/atlas-cli/src/query.rs:339
+msgid "Opening {0}…"
+msgstr "Apertura di {0}…"
+
+#: crates/atlas-cli/src/query.rs:413
+msgid "Unknown category: {0}"
+msgstr "Categoria sconosciuta: {0}"
+
+#: crates/atlas-cli/src/query.rs:422
+msgctxt "publisher"
+msgid "verified"
+msgstr "verificato"
+
+#: crates/atlas-cli/src/resolve.rs:246
+msgid "No single app is called “{0}”. These come close:"
+msgstr "Nessuna singola app si chiama «{0}». Le più simili:"
+
+#: crates/atlas-cli/src/resolve.rs:262
+msgid "Use the exact name or id, or choose a format like --flatpak."
+msgstr "Usa il nome o l’id esatto, oppure scegli un formato come --flatpak."
+
+#: crates/atlas-cli/src/resolve.rs:297
+msgid "There is no file {0}"
+msgstr "Il file {0} non esiste"
+
+#: crates/atlas-cli/src/resolve.rs:301
+msgid "{0} is not a package file or an AppImage"
+msgstr "{0} non è un file di pacchetto né un’AppImage"
+
+#: crates/atlas-cli/src/settings.rs:67
+msgid "Unknown setting: {0}"
+msgstr "Impostazione sconosciuta: {0}"
+
+#: crates/atlas-cli/src/settings.rs:87
+msgid "{0} cannot be “{1}”"
+msgstr "{0} non può essere «{1}»"
+
+#: crates/atlas-cli/src/term.rs:220
+msgctxt "answer"
+msgid "y"
+msgstr "s"
+
+#: crates/atlas-cli/src/term.rs:220
+msgctxt "answer"
+msgid "n"
+msgstr "n"
+
+#: crates/atlas-cli/src/term.rs:234
+msgid "Which one? [1–{0}, Enter cancels] "
+msgstr "Quale? [1–{0}, Invio annulla] "
+
+#: crates/atlas-cli/src/term.rs:248
+msgid "Install which? (Enter to quit) "
+msgstr "Quale installare? (Invio per uscire) "
+
+#: crates/atlas-cli/src/term.rs:251
+msgid "“{0}” is not a number from the list"
+msgstr "«{0}» non è un numero dell’elenco"
+
+#: crates/atlas-cli/src/term.rs:381
+msgid "↑ has an update: atlas update"
+msgstr "↑ ha un aggiornamento: atlas update"
+
+#: crates/atlas-core/src/config.rs:423
+#: crates/atlas-core/src/discover/mod.rs:66
+#: crates/atlas-core/src/text.rs:406
+msgid "System"
+msgstr "Sistema"
+
+#: crates/atlas-core/src/config.rs:424
+msgid "Light"
+msgstr "Chiaro"
+
+#: crates/atlas-core/src/config.rs:425
+msgid "Dark"
+msgstr "Scuro"
+
+#: crates/atlas-core/src/discover/mod.rs:58
+msgid "Audio & Video"
+msgstr "Audio e video"
+
+#: crates/atlas-core/src/discover/mod.rs:59
+msgid "Developer Tools"
+msgstr "Strumenti di sviluppo"
+
+#: crates/atlas-core/src/discover/mod.rs:60
+msgid "Education"
+msgstr "Istruzione"
+
+#: crates/atlas-core/src/discover/mod.rs:61
+msgid "Games"
+msgstr "Giochi"
+
+#: crates/atlas-core/src/discover/mod.rs:62
+msgid "Graphics & Photography"
+msgstr "Grafica e fotografia"
+
+#: crates/atlas-core/src/discover/mod.rs:63
+msgid "Internet"
+msgstr "Internet"
+
+#: crates/atlas-core/src/discover/mod.rs:64
+msgid "Productivity"
+msgstr "Produttività"
+
+#: crates/atlas-core/src/discover/mod.rs:65
+msgid "Science"
+msgstr "Scienza"
+
+#: crates/atlas-core/src/discover/mod.rs:67
+msgid "Utilities"
+msgstr "Utilità"
+
+#: crates/atlas-core/src/permissions.rs:147
+#: crates/atlas-core/src/permissions.rs:400
+msgid "Internet access"
+msgstr "Accesso a Internet"
+
+#: crates/atlas-core/src/permissions.rs:194
+#: crates/atlas-core/src/permissions.rs:431
+msgid "Wayland windowing system"
+msgstr "Sistema grafico Wayland"
+
+#: crates/atlas-core/src/permissions.rs:195
+#: crates/atlas-core/src/permissions.rs:198
+#: crates/atlas-core/src/permissions.rs:430
+msgid "X11 windowing system"
+msgstr "Sistema grafico X11"
+
+#: crates/atlas-core/src/permissions.rs:201
+#: crates/atlas-core/src/permissions.rs:398
+msgid "Sound recording and playback"
+msgstr "Registrazione e riproduzione audio"
+
+#: crates/atlas-core/src/permissions.rs:203
+#: crates/atlas-core/src/permissions.rs:417
+msgid "Smart cards"
+msgstr "Smart card"
+
+#: crates/atlas-core/src/permissions.rs:204
+#: crates/atlas-core/src/permissions.rs:434
+msgid "Printing"
+msgstr "Stampa"
+
+#: crates/atlas-core/src/permissions.rs:205
+#: crates/atlas-core/src/permissions.rs:414
+msgid "SSH keys"
+msgstr "Chiavi SSH"
+
+#: crates/atlas-core/src/permissions.rs:206
+#: crates/atlas-core/src/permissions.rs:415
+msgid "GPG keys"
+msgstr "Chiavi GPG"
+
+#: crates/atlas-core/src/permissions.rs:207
+msgid "All services of your session"
+msgstr "Tutti i servizi della sessione"
+
+#: crates/atlas-core/src/permissions.rs:208
+msgid "All system services"
+msgstr "Tutti i servizi di sistema"
+
+#: crates/atlas-core/src/permissions.rs:218
+#: crates/atlas-core/src/permissions.rs:432
+msgid "Graphics acceleration"
+msgstr "Accelerazione grafica"
+
+#: crates/atlas-core/src/permissions.rs:219
+msgid "All devices, including webcams"
+msgstr "Tutti i dispositivi, incluse le webcam"
+
+#: crates/atlas-core/src/permissions.rs:220
+msgid "Input devices"
+msgstr "Dispositivi di input"
+
+#: crates/atlas-core/src/permissions.rs:221
+#: crates/atlas-core/src/permissions.rs:406
+msgid "USB devices"
+msgstr "Dispositivi USB"
+
+#: crates/atlas-core/src/permissions.rs:222
+#: crates/atlas-core/src/permissions.rs:411
+msgid "Virtualization"
+msgstr "Virtualizzazione"
+
+#: crates/atlas-core/src/permissions.rs:223
+msgid "Shared memory"
+msgstr "Memoria condivisa"
+
+#: crates/atlas-core/src/permissions.rs:224
+msgid "Device {0}"
+msgstr "Dispositivo {0}"
+
+#: crates/atlas-core/src/permissions.rs:231
+msgid "Debugging tools"
+msgstr "Strumenti di debug"
+
+#: crates/atlas-core/src/permissions.rs:251
+msgid "All files"
+msgstr "Tutti i file"
+
+#: crates/atlas-core/src/permissions.rs:252
+msgid "System programs and libraries"
+msgstr "Programmi e librerie di sistema"
+
+#: crates/atlas-core/src/permissions.rs:253
+msgid "System configuration"
+msgstr "Configurazione di sistema"
+
+#: crates/atlas-core/src/permissions.rs:254
+#: crates/atlas-core/src/permissions.rs:385
+msgid "Home folder"
+msgstr "Cartella personale"
+
+#: crates/atlas-core/src/permissions.rs:255
+msgid "Folder ~/{0}"
+msgstr "Cartella ~/{0}"
+
+#: crates/atlas-core/src/permissions.rs:257
+#: crates/atlas-core/src/permissions.rs:263
+msgid "Folder {0}"
+msgstr "Cartella {0}"
+
+#: crates/atlas-core/src/permissions.rs:260
+msgid "{0} folder: {1}"
+msgstr "Cartella «{0}»: {1}"
+
+#: crates/atlas-core/src/permissions.rs:261
+msgid "{0} folder"
+msgstr "Cartella «{0}»"
+
+#: crates/atlas-core/src/permissions.rs:267
+#: crates/atlas-core/src/permissions.rs:476
+msgid "{0} (read-only)"
+msgstr "{0} (sola lettura)"
+
+#: crates/atlas-core/src/permissions.rs:277
+msgid "Downloads"
+msgstr "Scaricati"
+
+#: crates/atlas-core/src/permissions.rs:278
+msgid "Documents"
+msgstr "Documenti"
+
+#: crates/atlas-core/src/permissions.rs:279
+msgid "Music"
+msgstr "Musica"
+
+#: crates/atlas-core/src/permissions.rs:280
+msgid "Pictures"
+msgstr "Immagini"
+
+#: crates/atlas-core/src/permissions.rs:281
+msgid "Videos"
+msgstr "Video"
+
+#: crates/atlas-core/src/permissions.rs:282
+msgid "Desktop"
+msgstr "Scrivania"
+
+#: crates/atlas-core/src/permissions.rs:283
+msgid "Templates"
+msgstr "Modelli"
+
+#: crates/atlas-core/src/permissions.rs:284
+msgid "Public"
+msgstr "Pubblici"
+
+#: crates/atlas-core/src/permissions.rs:285
+msgid "App data"
+msgstr "Dati dell’applicazione"
+
+#: crates/atlas-core/src/permissions.rs:317
+msgid "Services: {0}"
+msgstr "Servizi: {0}"
+
+#: crates/atlas-core/src/permissions.rs:318
+msgid "System services: {0}"
+msgstr "Servizi di sistema: {0}"
+
+#: crates/atlas-core/src/permissions.rs:330
+msgid "Notifications"
+msgstr "Notifiche"
+
+#: crates/atlas-core/src/permissions.rs:331
+#: crates/atlas-core/src/permissions.rs:413
+#: crates/atlas-core/src/text.rs:405
+msgid "Passwords and keys"
+msgstr "Password e chiavi"
+
+#: crates/atlas-core/src/permissions.rs:332
+msgid "Run commands outside the sandbox"
+msgstr "Eseguire comandi fuori dalla sandbox"
+
+#: crates/atlas-core/src/permissions.rs:333
+msgid "Tray icon"
+msgstr "Icona nell’area di notifica"
+
+#: crates/atlas-core/src/permissions.rs:335
+#: crates/atlas-core/src/permissions.rs:437
+msgid "Prevent screen sleep"
+msgstr "Impedire lo spegnimento dello schermo"
+
+#: crates/atlas-core/src/permissions.rs:337
+#: crates/atlas-core/src/permissions.rs:402
+msgid "Network settings"
+msgstr "Impostazioni di rete"
+
+#: crates/atlas-core/src/permissions.rs:338
+#: crates/atlas-core/src/permissions.rs:447
+msgid "Battery status"
+msgstr "Stato della batteria"
+
+#: crates/atlas-core/src/permissions.rs:340
+#: crates/atlas-core/src/permissions.rs:399
+#: crates/atlas-core/src/text.rs:402
+msgid "Location"
+msgstr "Posizione"
+
+#: crates/atlas-core/src/permissions.rs:341
+msgid "Session and power management"
+msgstr "Gestione della sessione e dell’alimentazione"
+
+#: crates/atlas-core/src/permissions.rs:342
+msgid "Control media players"
+msgstr "Controllare i lettori multimediali"
+
+#: crates/atlas-core/src/permissions.rs:343
+#: crates/atlas-core/src/permissions.rs:436
+msgid "Desktop settings"
+msgstr "Impostazioni del desktop"
+
+#: crates/atlas-core/src/permissions.rs:386
+msgid "Removable drives"
+msgstr "Unità rimovibili"
+
+#: crates/atlas-core/src/permissions.rs:396
+#: crates/atlas-core/src/text.rs:400
+msgid "Camera"
+msgstr "Fotocamera"
+
+#: crates/atlas-core/src/permissions.rs:397
+#: crates/atlas-core/src/text.rs:401
+msgid "Microphone"
+msgstr "Microfono"
+
+#: crates/atlas-core/src/permissions.rs:401
+msgid "Accept incoming connections"
+msgstr "Accettare connessioni in ingresso"
+
+#: crates/atlas-core/src/permissions.rs:403
+msgid "Network control"
+msgstr "Controllo della rete"
+
+#: crates/atlas-core/src/permissions.rs:404
+msgid "Firewall settings"
+msgstr "Impostazioni del firewall"
+
+#: crates/atlas-core/src/permissions.rs:405
+msgid "Game controllers"
+msgstr "Controller di gioco"
+
+#: crates/atlas-core/src/permissions.rs:408
+msgid "Printer settings"
+msgstr "Impostazioni della stampante"
+
+#: crates/atlas-core/src/permissions.rs:409
+msgid "Security keys"
+msgstr "Chiavi di sicurezza"
+
+#: crates/atlas-core/src/permissions.rs:410
+msgid "Optical drive"
+msgstr "Unità ottica"
+
+#: crates/atlas-core/src/permissions.rs:412
+msgid "Manage drives"
+msgstr "Gestire le unità"
+
+#: crates/atlas-core/src/permissions.rs:416
+msgid "Kerberos tickets"
+msgstr "Ticket Kerberos"
+
+#: crates/atlas-core/src/permissions.rs:418
+msgid "TV tuners"
+msgstr "Sintonizzatori TV"
+
+#: crates/atlas-core/src/permissions.rs:419
+msgid "Media devices"
+msgstr "Dispositivi multimediali"
+
+#: crates/atlas-core/src/permissions.rs:420
+msgid "Sound devices"
+msgstr "Dispositivi audio"
+
+#: crates/atlas-core/src/permissions.rs:421
+msgid "JACK audio"
+msgstr "Audio JACK"
+
+#: crates/atlas-core/src/permissions.rs:422
+msgid "Record the screen"
+msgstr "Registrare lo schermo"
+
+#: crates/atlas-core/src/permissions.rs:423
+msgid "Sound and screen sharing (PipeWire)"
+msgstr "Condivisione di audio e schermo (PipeWire)"
+
+#: crates/atlas-core/src/permissions.rs:424
+msgid "Control other programs"
+msgstr "Controllare altri programmi"
+
+#: crates/atlas-core/src/permissions.rs:425
+msgid "Shut down or restart"
+msgstr "Spegnere o riavviare"
+
+#: crates/atlas-core/src/permissions.rs:426
+msgid "Ask for administrator permission"
+msgstr "Richiedere i privilegi di amministratore"
+
+#: crates/atlas-core/src/permissions.rs:427
+msgid "Firmware updates"
+msgstr "Aggiornamenti del firmware"
+
+#: crates/atlas-core/src/permissions.rs:428
+msgid "Manage snaps"
+msgstr "Gestire i pacchetti Snap"
+
+#: crates/atlas-core/src/permissions.rs:429
+msgid "Start other apps"
+msgstr "Avviare altre applicazioni"
+
+#: crates/atlas-core/src/permissions.rs:433
+msgid "Sound playback"
+msgstr "Riproduzione audio"
+
+#: crates/atlas-core/src/permissions.rs:435
+msgid "Desktop integration"
+msgstr "Integrazione con il desktop"
+
+#: crates/atlas-core/src/permissions.rs:438
+msgid "Media controls"
+msgstr "Controlli multimediali"
+
+#: crates/atlas-core/src/permissions.rs:440
+msgid "Read network status"
+msgstr "Leggere lo stato della rete"
+
+#: crates/atlas-core/src/permissions.rs:442
+msgid "Local network discovery"
+msgstr "Rilevamento nella rete locale"
+
+#: crates/atlas-core/src/permissions.rs:443
+msgid "Read hardware information"
+msgstr "Leggere le informazioni sull’hardware"
+
+#: crates/atlas-core/src/permissions.rs:444
+msgid "Read system information"
+msgstr "Leggere le informazioni di sistema"
+
+#: crates/atlas-core/src/permissions.rs:445
+msgid "Read mounted drives"
+msgstr "Elencare le unità montate"
+
+#: crates/atlas-core/src/permissions.rs:446
+msgid "Read login sessions"
+msgstr "Elencare le sessioni di accesso"
+
+#: crates/atlas-core/src/text.rs:20
+msgid "Preparing"
+msgstr "Preparazione"
+
+#: crates/atlas-core/src/text.rs:21
+msgid "Downloading"
+msgstr "Scaricamento"
+
+#: crates/atlas-core/src/text.rs:22
+msgid "Updating"
+msgstr "Aggiornamento"
+
+#: crates/atlas-core/src/text.rs:23
+msgid "Installing"
+msgstr "Installazione"
+
+#: crates/atlas-core/src/text.rs:24
+msgid "Finishing"
+msgstr "Completamento"
+
+#: crates/atlas-core/src/text.rs:37
+msgid " · {0} of {1}"
+msgstr " · {0} di {1}"
+
+#: crates/atlas-core/src/text.rs:55
+msgid " and {0} more"
+msgstr " + {0}"
+
+#: crates/atlas-core/src/text.rs:58
+msgid "This package depends on it and will be removed too"
+msgstr "Il seguente pacchetto ne dipende e verrà rimosso a sua volta"
+
+#: crates/atlas-core/src/text.rs:60
+msgid "These packages depend on it and will be removed too"
+msgstr "I seguenti pacchetti ne dipendono e verranno rimossi a loro volta"
+
+#: crates/atlas-core/src/text.rs:68
+msgid "{0} installed"
+msgstr "Installazione di {0} completata"
+
+#: crates/atlas-core/src/text.rs:69
+msgid "{0} updated"
+msgstr "Aggiornamento di {0} completato"
+
+#: crates/atlas-core/src/text.rs:71
+msgid "{0} could not be installed"
+msgstr "Impossibile installare {0}"
+
+#: crates/atlas-core/src/text.rs:72
+#: crates/atlas-gtk/src/appimages.rs:399
+msgid "{0} could not be updated"
+msgstr "Impossibile aggiornare {0}"
+
+#: crates/atlas-core/src/text.rs:73
+#: crates/atlas-gtk/src/appimages.rs:776
+msgid "{0} could not be removed"
+msgstr "Impossibile rimuovere {0}"
+
+#: crates/atlas-core/src/text.rs:81
+msgid "Could not refresh {0} package lists"
+msgstr "Impossibile aggiornare gli elenchi dei pacchetti per {0}"
+
+#: crates/atlas-core/src/text.rs:83
+msgid " and "
+msgstr " e "
+
+#: crates/atlas-core/src/text.rs:90
+msgid "Installing {0} was cancelled"
+msgstr "Installazione di {0} annullata"
+
+#: crates/atlas-core/src/text.rs:91
+msgid "Updating {0} was cancelled"
+msgstr "Aggiornamento di {0} annullato"
+
+#: crates/atlas-core/src/text.rs:92
+msgid "Removing {0} was cancelled"
+msgstr "Rimozione di {0} annullata"
+
+#: crates/atlas-core/src/text.rs:98
+msgid "{0} {1} is newer than {2} {3}"
+msgstr "{0} {1} è più recente di {2} {3}"
+
+#: crates/atlas-core/src/text.rs:110
+msgid "Not installed"
+msgstr "Non installata"
+
+#: crates/atlas-core/src/text.rs:111
+msgid "Installed · {0}"
+msgstr "Installata · {0}"
+
+#: crates/atlas-core/src/text.rs:112
+#: crates/atlas-gtk/src/discover.rs:179
+#: crates/atlas-gtk/src/result_row.rs:74
+msgid "Installed"
+msgstr "Installata"
+
+#: crates/atlas-core/src/text.rs:117
+msgid "Update available · {0} → {1}"
+msgstr "Aggiornamento disponibile · {0} → {1}"
+
+#: crates/atlas-core/src/text.rs:118
+msgid "Update available · {0}"
+msgstr "Aggiornamento disponibile · {0}"
+
+#: crates/atlas-core/src/text.rs:119
+#: crates/atlas-gtk/src/present.rs:397
+#: crates/atlas-gtk/src/present.rs:452
+msgid "Update available"
+msgstr "Aggiornamento disponibile"
+
+#: crates/atlas-core/src/text.rs:130
+msgid "{n} runtime"
+msgid_plural "{n} runtimes"
+msgstr[0] "{n} ambiente di esecuzione"
+msgstr[1] "{n} ambienti di esecuzione"
+
+#: crates/atlas-core/src/text.rs:141
+msgid "{n} unused runtime is left"
+msgid_plural "{n} unused runtimes are left"
+msgstr[0] "Rimane {n} ambiente di esecuzione inutilizzato"
+msgstr[1] "Rimangono {n} ambienti di esecuzione inutilizzati"
+
+#: crates/atlas-core/src/text.rs:181
+msgid "{0} catalog could not be loaded, showing the copy from {1}"
+msgstr "Impossibile caricare il catalogo {0}. Viene mostrata la copia salvata {1}"
+
+#: crates/atlas-core/src/text.rs:186
+msgid "{0} catalog could not be loaded"
+msgstr "Impossibile caricare il catalogo {0}"
+
+#: crates/atlas-core/src/text.rs:188
+msgid "Installed {0} apps could not be listed"
+msgstr "Impossibile elencare le applicazioni {0} installate"
+
+#: crates/atlas-core/src/text.rs:196
+msgid "Every package format on this system is switched off in the preferences"
+msgstr "Tutti i formati di pacchetto di questo sistema sono disattivati nelle preferenze"
+
+#: crates/atlas-core/src/text.rs:198
+msgid "Install Flatpak or snapd to get apps, then open Atlas again"
+msgstr "Installa Flatpak o snapd per ottenere app, poi riapri Atlas"
+
+#: crates/atlas-core/src/text.rs:206
+msgid "just now"
+msgstr "poco fa"
+
+#: crates/atlas-core/src/text.rs:207
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} minuto fa"
+msgstr[1] "{n} minuti fa"
+
+#: crates/atlas-core/src/text.rs:208
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} ora fa"
+msgstr[1] "{n} ore fa"
+
+#: crates/atlas-core/src/text.rs:209
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} giorno fa"
+msgstr[1] "{n} giorni fa"
+
+#: crates/atlas-core/src/text.rs:236
+#: crates/atlas-core/src/text.rs:237
+msgid "{0} (32-bit)"
+msgstr "{0} (32 bit)"
+
+#: crates/atlas-core/src/text.rs:251
+msgid "Made for {0} computers; this one is {1}, so it may not start"
+msgstr "Creata per computer {0}; questo è {1}, quindi potrebbe non avviarsi"
+
+#: crates/atlas-core/src/text.rs:261
+msgid "{0} was updated to {1}"
+msgstr "{0} è stato aggiornato alla versione {1}"
+
+#: crates/atlas-core/src/text.rs:262
+msgid "{0} was updated"
+msgstr "{0} è stato aggiornato"
+
+#: crates/atlas-core/src/text.rs:271
+msgid "{0} · {1} downloaded, {2} reused"
+msgstr "{0} · {1} scaricati, {2} riutilizzati"
+
+#: crates/atlas-core/src/text.rs:284
+msgid "Version {0}"
+msgstr "Versione {0}"
+
+#: crates/atlas-core/src/text.rs:292
+msgid "\n\nIt will be added to the app menu."
+msgstr "\n\nL’AppImage verrà aggiunta al menu delle applicazioni."
+
+#: crates/atlas-core/src/text.rs:294
+msgid "\n\nThe file will be moved to {0} and added to the app menu."
+msgstr "\n\nIl file verrà spostato in {0} e aggiunto al menu delle applicazioni."
+
+#: crates/atlas-core/src/text.rs:300
+msgid " It replaces the version added before."
+msgstr " La versione aggiunta in precedenza verrà sostituita."
+
+#: crates/atlas-core/src/text.rs:303
+msgid " Its icon and details cannot be read, so the file name is used."
+msgstr " Impossibile leggere l’icona e i dettagli. Verrà quindi usato il nome del file."
+
+#: crates/atlas-core/src/text.rs:308
+msgid " It has no update information, so Atlas cannot update it."
+msgstr " L’AppImage non contiene informazioni di aggiornamento, quindi Atlas non può aggiornarla."
+
+#: crates/atlas-core/src/text.rs:315
+msgid "\n\nAppImages run with your permissions. Only add files from sources you trust."
+msgstr "\n\nLe AppImage vengono eseguite con i tuoi permessi. Aggiungi solo file provenienti da fonti attendibili."
+
+#: crates/atlas-core/src/text.rs:335
+msgid "Runtime"
+msgstr "Ambiente di esecuzione"
+
+#: crates/atlas-core/src/text.rs:336
+msgid "Runtime {0}"
+msgstr "Ambiente di esecuzione {0}"
+
+#: crates/atlas-core/src/text.rs:347
+msgid "{n} app could not be updated"
+msgid_plural "{n} apps could not be updated"
+msgstr[0] "Impossibile aggiornare {n} applicazione"
+msgstr[1] "Impossibile aggiornare {n} applicazioni"
+
+#: crates/atlas-core/src/text.rs:353
+msgid "{n} app updated"
+msgid_plural "{n} apps updated"
+msgstr[0] "{n} applicazione aggiornata"
+msgstr[1] "{n} applicazioni aggiornate"
+
+#: crates/atlas-core/src/text.rs:357
+msgid "{n} failed"
+msgid_plural "{n} failed"
+msgstr[0] "{n} non riuscita"
+msgstr[1] "{n} non riuscite"
+
+#: crates/atlas-core/src/text.rs:370
+#: crates/atlas-core/src/text.rs:374
+#: crates/atlas-core/src/text.rs:378
+msgid "Runs in a sandbox"
+msgstr "Eseguita in una sandbox"
+
+#: crates/atlas-core/src/text.rs:371
+msgid "Its permissions could not be read"
+msgstr "Impossibile leggere i permessi"
+
+#: crates/atlas-core/src/text.rs:375
+msgid "Needs no permissions"
+msgstr "Non richiede permessi"
+
+#: crates/atlas-core/src/text.rs:379
+msgid "Can reach only what is listed"
+msgstr "Può accedere solo agli elementi elencati"
+
+#: crates/atlas-core/src/text.rs:382
+#: crates/atlas-core/src/text.rs:386
+#: crates/atlas-core/src/text.rs:390
+msgid "Not sandboxed"
+msgstr "Eseguita senza sandbox"
+
+#: crates/atlas-core/src/text.rs:383
+msgid "Classic snap: runs like a regular program, with your user’s access"
+msgstr "Snap classico: viene eseguito come un normale programma con i tuoi permessi"
+
+#: crates/atlas-core/src/text.rs:387
+msgid "Developer mode snap: the sandbox is not enforced"
+msgstr "Snap in modalità sviluppatore: le restrizioni della sandbox non vengono applicate"
+
+#: crates/atlas-core/src/text.rs:391
+msgid "Runs like a regular program, with your user’s access"
+msgstr "Viene eseguita come un normale programma con i tuoi permessi"
+
+#: crates/atlas-core/src/text.rs:399
+msgid "Files"
+msgstr "File"
+
+#: crates/atlas-core/src/text.rs:403
+msgid "Network"
+msgstr "Rete"
+
+#: crates/atlas-core/src/text.rs:404
+msgid "Devices"
+msgstr "Dispositivi"
+
+#: crates/atlas-core/src/text.rs:443
+msgid "File: {0}"
+msgstr "File: {0}"
+
+#: crates/atlas-core/src/text.rs:445
+msgid "\nMaintainer: {0}"
+msgstr "\nResponsabile del pacchetto: {0}"
+
+#: crates/atlas-core/src/text.rs:448
+msgid ""
+"\n\nThe package is installed for all users together with the packages it needs. Only install files "
+"from sources you trust."
+msgstr "\n\nIl pacchetto e le sue dipendenze verranno installati per tutti gli utenti. Installa solo file provenienti da fonti attendibili."
+
+#: crates/atlas-gtk/src/app.rs:403
+msgid "This app is no longer in the catalog"
+msgstr "Questa applicazione non è più nel catalogo"
+
+#: crates/atlas-gtk/src/app.rs:425
+msgid "{0} support is unavailable"
+msgstr "Supporto per {0} non disponibile"
+
+#: crates/atlas-gtk/src/app.rs:1101
+msgid "Atlas was updated to {0}"
+msgstr "Atlas è stato aggiornato alla versione {0}"
+
+#: crates/atlas-gtk/src/app.rs:1102
+msgid "What’s New"
+msgstr "Novità"
+
+#: crates/atlas-gtk/src/app.rs:1121
+#: crates/atlas-gtk/src/app.rs:1142
+#: crates/atlas-gtk/src/appimage_detail.rs:205
+#: crates/atlas-gtk/src/detail.rs:430
+#: crates/atlas-gtk/src/installed.rs:482
+#: crates/atlas-gtk/src/present.rs:208
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: crates/atlas-gtk/src/app.rs:1139
+msgid "Remove Unused Runtimes?"
+msgstr "Rimuovere gli ambienti di esecuzione inutilizzati?"
+
+#: crates/atlas-gtk/src/app.rs:1142
+#: crates/atlas-gtk/src/app.rs:1311
+#: crates/atlas-gtk/src/appimages.rs:260
+#: crates/atlas-gtk/src/appimages.rs:285
+#: crates/atlas-gtk/src/detail.rs:352
+#: crates/atlas-gtk/src/detail.rs:360
+#: crates/atlas-gtk/src/detail.rs:430
+#: crates/atlas-gtk/src/detail.rs:800
+#: crates/atlas-gtk/src/detail.rs:1055
+#: crates/atlas-gtk/src/installed.rs:272
+#: crates/atlas-gtk/src/package_file.rs:131
+#: crates/atlas-gtk/src/settings.rs:92
+#: crates/atlas-gtk/src/updates.rs:290
+msgid "Cancel"
+msgstr "Annulla"
+
+#: crates/atlas-gtk/src/app.rs:1154
+msgid "Another operation is in progress"
+msgstr "È in corso un’altra operazione"
+
+#: crates/atlas-gtk/src/app.rs:1305
+msgid "Config File Has Errors"
+msgstr "Errori nel file di configurazione"
+
+#: crates/atlas-gtk/src/app.rs:1306
+msgid ""
+"Atlas is using the default settings for now. Changing a setting here replaces the values in "
+"config.toml with the ones shown; comments are kept."
+msgstr "Per ora Atlas usa le impostazioni predefinite. Se si modifica un’impostazione qui, i valori in config.toml verranno sostituiti con quelli visualizzati. I commenti verranno mantenuti."
+
+#: crates/atlas-gtk/src/app.rs:1312
+msgid "Open Preferences"
+msgstr "Apri le preferenze"
+
+#: crates/atlas-gtk/src/app.rs:1325
+msgid "This setting is not allowed"
+msgstr "Questa impostazione non è consentita"
+
+#: crates/atlas-gtk/src/app.rs:1339
+msgid "Settings could not be saved"
+msgstr "Impossibile salvare le impostazioni"
+
+#: crates/atlas-gtk/src/app.rs:1544
+msgid "Search"
+msgstr "Cerca"
+
+#: crates/atlas-gtk/src/app.rs:1556
+msgid "Main Menu"
+msgstr "Menu principale"
+
+#: crates/atlas-gtk/src/app.rs:1563
+msgid "Refreshing catalogs…"
+msgstr "Aggiornamento dei cataloghi…"
+
+#: crates/atlas-gtk/src/app.rs:1572
+msgid "Flathub, where most Flatpak apps come from, is not set up"
+msgstr "Flathub, da cui proviene la maggior parte delle applicazioni Flatpak, non è configurato"
+
+#: crates/atlas-gtk/src/app.rs:1573
+msgid "Set Up"
+msgstr "Configura"
+
+#: crates/atlas-gtk/src/app.rs:1586
+msgid "Search apps"
+msgstr "Cerca applicazioni"
+
+#: crates/atlas-gtk/src/app.rs:1598
+msgid "Discover"
+msgstr "Esplora"
+
+#: crates/atlas-gtk/src/app.rs:1602
+msgid "Loading catalogs…"
+msgstr "Caricamento dei cataloghi…"
+
+#: crates/atlas-gtk/src/app.rs:1614
+msgid "No App Sources"
+msgstr "Nessuna fonte di app"
+
+#: crates/atlas-gtk/src/app.rs:1624
+msgid "No Results Found"
+msgstr "Nessun risultato"
+
+#: crates/atlas-gtk/src/app.rs:1625
+msgid "Try a different search"
+msgstr "Prova con un’altra ricerca"
+
+#: crates/atlas-gtk/src/app.rs:1646
+msgctxt "tab"
+msgid "Installed"
+msgstr "Installate"
+
+#: crates/atlas-gtk/src/app.rs:1814
+#: crates/atlas-gtk/src/settings.rs:128
+msgid "Preferences"
+msgstr "Preferenze"
+
+#: crates/atlas-gtk/src/app.rs:1815
+msgid "About Atlas"
+msgstr "Informazioni su Atlas"
+
+#: crates/atlas-gtk/src/app.rs:1858
+msgid "Config file is invalid, using defaults"
+msgstr "File di configurazione non valido. Verranno usate le impostazioni predefinite"
+
+#: crates/atlas-gtk/src/app.rs:1879
+msgid "Setting up Flathub…"
+msgstr "Configurazione di Flathub…"
+
+#: crates/atlas-gtk/src/app.rs:2170
+msgid "This step cannot be cancelled"
+msgstr "Questa fase non può essere annullata"
+
+#: crates/atlas-gtk/src/app.rs:2176
+msgid "Unused runtimes removed"
+msgstr "Ambienti di esecuzione inutilizzati rimossi"
+
+#: crates/atlas-gtk/src/app.rs:2179
+msgid "Unused runtimes could not be removed"
+msgstr "Impossibile rimuovere gli ambienti di esecuzione inutilizzati"
+
+#: crates/atlas-gtk/src/app.rs:2212
+msgid "Flathub is ready"
+msgstr "Flathub è pronto"
+
+#: crates/atlas-gtk/src/app.rs:2217
+msgid "Flathub could not be set up"
+msgstr "Impossibile configurare Flathub"
+
+#: crates/atlas-gtk/src/app.rs:2249
+msgid "{0} is not a readable package"
+msgstr "{0} non è un pacchetto leggibile"
+
+#: crates/atlas-gtk/src/app.rs:2592
+msgid ""
+"A minimalist app store for Flatpak, Snap and your distribution's packages, with an AppImage manager"
+msgstr "Un negozio di applicazioni minimalista per Flatpak, Snap e i pacchetti della distribuzione, con un gestore di AppImage"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:163
+msgid ""
+"Used when the app starts from the app menu or from Atlas. Example arguments: --ozone-"
+"platform=wayland"
+msgstr "Usato quando l’applicazione si avvia dal menu delle applicazioni o da Atlas. Argomenti di esempio: --ozone-platform=wayland"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:167
+msgid "A quote is not closed. Put arguments with spaces in quotes."
+msgstr "Una virgoletta non è chiusa. Racchiudi tra virgolette gli argomenti con spazi."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:169
+msgid ""
+"Write the variable as NAME=value. Names use letters, digits and _ and do not start with a digit."
+msgstr "Scrivi la variabile come NOME=valore. I nomi usano lettere, cifre e _ e non iniziano con una cifra."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:229
+msgid ".zsync Address"
+msgstr "Indirizzo .zsync"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:230
+msgid "Repository (owner/repo)"
+msgstr "Repository (proprietario/repo)"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:240
+msgid "The AppImage of the repository’s newest release is downloaded."
+msgstr "Viene scaricata l’AppImage dell’ultima versione del repository."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:243
+msgid "Enter the repository as owner/repo or its GitHub address."
+msgstr "Inserisci il repository come proprietario/repo o il suo indirizzo GitHub."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:245
+msgid ""
+"Address of the .zsync file the developer publishes next to the AppImage; only the changed parts "
+"are downloaded."
+msgstr "Indirizzo del file .zsync che lo sviluppatore pubblica accanto all’AppImage; vengono scaricate solo le parti modificate."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:249
+msgid "Enter the address of a .zsync file, starting with https://."
+msgstr "Inserisci l’indirizzo di un file .zsync, che inizi con https://."
+
+#: crates/atlas-gtk/src/appimage_detail.rs:273
+#: crates/atlas-gtk/src/present.rs:207
+#: crates/atlas-gtk/src/updates.rs:269
+msgid "Update"
+msgstr "Aggiorna"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:276
+#: crates/atlas-gtk/src/detail.rs:738
+#: crates/atlas-gtk/src/detail.rs:990
+msgid "Open"
+msgstr "Apri"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:277
+msgid "Remove from App Menu"
+msgstr "Rimuovi dal menu delle applicazioni"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:279
+#: crates/atlas-gtk/src/appimage_detail.rs:296
+#: crates/atlas-gtk/src/appimages.rs:285
+msgid "Delete"
+msgstr "Elimina"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:285
+msgid "Take Over"
+msgstr "Prendi in gestione"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:291
+#: crates/atlas-gtk/src/appimages.rs:261
+msgid "Add to App Menu"
+msgstr "Aggiungi al menu delle applicazioni"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:308
+msgid "Let Atlas manage it; the menu entry made by the other app is replaced"
+msgstr "Affida la gestione ad Atlas. La voce di menu creata dall’altra applicazione verrà sostituita"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:321
+msgid "Unknown"
+msgstr "Sconosciuta"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:487
+#: crates/atlas-gtk/src/detail.rs:852
+msgid "Details"
+msgstr "Dettagli"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:503
+msgid "Architecture"
+msgstr "Architettura"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:516
+msgid "Show in Folder"
+msgstr "Mostra nella cartella"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:532
+msgid "Where Atlas looks for new versions of this app"
+msgstr "Dove Atlas cerca le nuove versioni di questa applicazione"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:536
+msgid "Source"
+msgstr "Origine"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:538
+msgid "From the Developer"
+msgstr "Dallo sviluppatore"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:540
+msgid "Direct Address"
+msgstr "Indirizzo diretto"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:595
+msgid "Launch"
+msgstr "Avvio"
+
+#: crates/atlas-gtk/src/appimage_detail.rs:649
+msgid "Add Variable (NAME=value)"
+msgstr "Aggiungi variabile (NOME=valore)"
+
+#: crates/atlas-gtk/src/appimages.rs:244
+msgid "Add {0}?"
+msgstr "Aggiungere {0}?"
+
+#: crates/atlas-gtk/src/appimages.rs:279
+msgid "Delete {0}?"
+msgstr "Eliminare {0}?"
+
+#: crates/atlas-gtk/src/appimages.rs:280
+msgid "{0} will be removed from the app menu and its file deleted."
+msgstr "{0} verrà rimosso dal menu delle applicazioni e il relativo file verrà eliminato."
+
+#: crates/atlas-gtk/src/appimages.rs:306
+msgid "Add AppImages"
+msgstr "Aggiungi AppImage"
+
+#: crates/atlas-gtk/src/appimages.rs:368
+#: crates/atlas-gtk/src/appimages.rs:377
+msgid "Preparing…"
+msgstr "Preparazione…"
+
+#: crates/atlas-gtk/src/appimages.rs:628
+msgid "AppImage support is unavailable"
+msgstr "Supporto per AppImage non disponibile"
+
+#: crates/atlas-gtk/src/appimages.rs:671
+msgid "{0} was added to the app menu"
+msgstr "{0} è stato aggiunto al menu delle applicazioni"
+
+#: crates/atlas-gtk/src/appimages.rs:672
+msgid "{0} could not be added"
+msgstr "Impossibile aggiungere {0}"
+
+#: crates/atlas-gtk/src/appimages.rs:703
+msgid "{0} gets updates from the developer’s information again"
+msgstr "{0} riceve di nuovo gli aggiornamenti secondo le informazioni dello sviluppatore"
+
+#: crates/atlas-gtk/src/appimages.rs:708
+msgid "Update source of {0} was saved"
+msgstr "L’origine degli aggiornamenti di {0} è stata salvata"
+
+#: crates/atlas-gtk/src/appimages.rs:713
+msgid "The update source could not be saved"
+msgstr "Impossibile salvare l’origine degli aggiornamenti"
+
+#: crates/atlas-gtk/src/appimages.rs:727
+msgid "Launch options of {0} were saved"
+msgstr "Le opzioni di avvio di {0} sono state salvate"
+
+#: crates/atlas-gtk/src/appimages.rs:728
+msgid "The launch options could not be saved"
+msgstr "Impossibile salvare le opzioni di avvio"
+
+#: crates/atlas-gtk/src/appimages.rs:762
+msgid "The AppImage could not be updated now"
+msgstr "Al momento è impossibile aggiornare l’AppImage"
+
+#: crates/atlas-gtk/src/appimages.rs:767
+msgid "Removing…"
+msgstr "Rimozione…"
+
+#: crates/atlas-gtk/src/appimages.rs:775
+msgid "{0} was removed from the app menu"
+msgstr "{0} è stato rimosso dal menu delle applicazioni"
+
+#: crates/atlas-gtk/src/appimages.rs:782
+msgid "Deleting…"
+msgstr "Eliminazione…"
+
+#: crates/atlas-gtk/src/appimages.rs:788
+msgid "{0} was deleted"
+msgstr "{0} è stato eliminato"
+
+#: crates/atlas-gtk/src/appimages.rs:789
+msgid "{0} could not be deleted"
+msgstr "Impossibile eliminare {0}"
+
+#: crates/atlas-gtk/src/appimages.rs:821
+msgid "AppImages could not be listed"
+msgstr "Impossibile elencare le AppImage"
+
+#: crates/atlas-gtk/src/appimages.rs:849
+msgid "{0} is not a usable AppImage"
+msgstr "{0} non è un’AppImage utilizzabile"
+
+#: crates/atlas-gtk/src/background.rs:108
+msgid "{n} update available"
+msgid_plural "{n} updates available"
+msgstr[0] "{n} aggiornamento disponibile"
+msgstr[1] "{n} aggiornamenti disponibili"
+
+#: crates/atlas-gtk/src/detail.rs:206
+msgid "Starts once the installed apps are checked"
+msgstr "Inizia dopo la verifica delle applicazioni installate"
+
+#: crates/atlas-gtk/src/detail.rs:362
+msgid "Can’t be cancelled at this stage"
+msgstr "Impossibile annullare in questa fase"
+
+#: crates/atlas-gtk/src/detail.rs:425
+msgid "The {0} package will be uninstalled."
+msgstr "Il pacchetto {0} verrà disinstallato."
+
+#: crates/atlas-gtk/src/detail.rs:568
+msgid "Open in browser"
+msgstr "Apri nel browser"
+
+#: crates/atlas-gtk/src/detail.rs:659
+msgid "More apps from this publisher"
+msgstr "Altre applicazioni di questo autore"
+
+#: crates/atlas-gtk/src/detail.rs:693
+msgid "Verified publisher"
+msgstr "Autore verificato"
+
+#: crates/atlas-gtk/src/detail.rs:717
+msgid "Package format"
+msgstr "Formato del pacchetto"
+
+#: crates/atlas-gtk/src/detail.rs:752
+msgid "Why it cannot be removed"
+msgstr "Perché non può essere rimosso"
+
+#: crates/atlas-gtk/src/detail.rs:766
+msgid "This is a system app, so it cannot be removed."
+msgstr "È un’applicazione di sistema, quindi non può essere rimossa."
+
+#: crates/atlas-gtk/src/detail.rs:981
+msgid "Opening…"
+msgstr "Apertura…"
+
+#: crates/atlas-gtk/src/detail.rs:1049
+msgid "A newer version is available"
+msgstr "È disponibile una versione più recente"
+
+#: crates/atlas-gtk/src/detail.rs:1052
+msgid "Install {0} Anyway"
+msgstr "Installa comunque {0}"
+
+#: crates/atlas-gtk/src/detail.rs:1053
+msgid "Install {0}"
+msgstr "Installa {0}"
+
+#: crates/atlas-gtk/src/detail.rs:1081
+msgid "{0}\n\nChecking which other packages are affected…"
+msgstr "{0}\n\nVerifica degli altri pacchetti interessati…"
+
+#: crates/atlas-gtk/src/discover.rs:122
+msgid "See All"
+msgstr "Mostra tutto"
+
+#: crates/atlas-gtk/src/discover.rs:211
+msgid "Search Apps"
+msgstr "Cerca applicazioni"
+
+#: crates/atlas-gtk/src/gallery.rs:81
+msgid "Screenshot"
+msgstr "Schermata"
+
+#: crates/atlas-gtk/src/gallery.rs:88
+msgid "Screenshot could not be loaded"
+msgstr "Impossibile caricare la schermata"
+
+#: crates/atlas-gtk/src/gallery.rs:309
+msgid "Previous screenshot"
+msgstr "Schermata precedente"
+
+#: crates/atlas-gtk/src/gallery.rs:314
+msgid "Next screenshot"
+msgstr "Schermata successiva"
+
+#: crates/atlas-gtk/src/gallery.rs:407
+msgid "Click to enlarge"
+msgstr "Fai clic per ingrandire"
+
+#: crates/atlas-gtk/src/i18n.rs:93
+msgid "System Default"
+msgstr "Lingua di sistema"
+
+#: crates/atlas-gtk/src/installed.rs:82
+msgid "Package File ({0})"
+msgstr "File di pacchetto ({0})"
+
+#: crates/atlas-gtk/src/installed.rs:88
+msgid "Use the + button to add an AppImage or a {0} file, or drop one on the window"
+msgstr "Usa il pulsante + per aggiungere una AppImage o un file {0}, oppure trascinalo sulla finestra"
+
+#: crates/atlas-gtk/src/installed.rs:93
+msgid "Use the + button to add an AppImage, or drop one on the window"
+msgstr "Usa il pulsante + per aggiungere una AppImage, oppure trascinala sulla finestra"
+
+#: crates/atlas-gtk/src/installed.rs:362
+msgid "Loading installed apps…"
+msgstr "Caricamento delle applicazioni installate…"
+
+#: crates/atlas-gtk/src/installed.rs:403
+msgid "Add an App From a File…"
+msgstr "Aggiungi un’applicazione da file…"
+
+#: crates/atlas-gtk/src/installed.rs:418
+msgid "Add it to the app menu"
+msgstr "Aggiungi al menu delle applicazioni"
+
+#: crates/atlas-gtk/src/installed.rs:427
+msgid "Install it with its dependencies"
+msgstr "Installa con le dipendenze"
+
+#: crates/atlas-gtk/src/installed.rs:469
+msgid "Cleanup"
+msgstr "Pulizia"
+
+#: crates/atlas-gtk/src/installed.rs:478
+msgid "Unused Runtimes"
+msgstr "Ambienti di esecuzione inutilizzati"
+
+#: crates/atlas-gtk/src/package_file.rs:80
+msgid "Package Files"
+msgstr "File di pacchetto"
+
+#: crates/atlas-gtk/src/package_file.rs:86
+msgid "Install Package Files"
+msgstr "Installa file di pacchetto"
+
+#: crates/atlas-gtk/src/package_file.rs:132
+#: crates/atlas-gtk/src/present.rs:206
+msgid "Install"
+msgstr "Installa"
+
+#: crates/atlas-gtk/src/present.rs:236
+msgid "Waiting for confirmation…"
+msgstr "In attesa di conferma…"
+
+#: crates/atlas-gtk/src/present.rs:237
+#: crates/atlas-gtk/src/updates.rs:226
+msgid "Waiting…"
+msgstr "In attesa…"
+
+#: crates/atlas-gtk/src/present.rs:239
+msgid "Adding"
+msgstr "Aggiunta"
+
+#: crates/atlas-gtk/src/present.rs:246
+msgid "Installing {0} continues"
+msgstr "L’installazione di {0} prosegue"
+
+#: crates/atlas-gtk/src/present.rs:247
+msgid "Updating {0} continues"
+msgstr "L’aggiornamento di {0} prosegue"
+
+#: crates/atlas-gtk/src/present.rs:248
+msgid "Removing {0} continues"
+msgstr "La rimozione di {0} prosegue"
+
+#: crates/atlas-gtk/src/present.rs:256
+msgid "Flatpak, Snap and {0}"
+msgstr "Flatpak, Snap e {0}"
+
+#: crates/atlas-gtk/src/present.rs:258
+msgid "Flatpak and Snap"
+msgstr "Flatpak e Snap"
+
+#: crates/atlas-gtk/src/present.rs:283
+msgctxt "queue"
+msgid "Install"
+msgstr "Installazione"
+
+#: crates/atlas-gtk/src/present.rs:284
+msgctxt "queue"
+msgid "Update"
+msgstr "Aggiornamento"
+
+#: crates/atlas-gtk/src/present.rs:285
+msgid "Removal"
+msgstr "Rimozione"
+
+#: crates/atlas-gtk/src/present.rs:288
+msgid "{0} waits for the running operation"
+msgstr "{0} in attesa del completamento dell’operazione in corso"
+
+#: crates/atlas-gtk/src/present.rs:290
+msgid "{0} waits · {1} in line"
+msgstr "{0} in attesa · Posizione {1}"
+
+#: crates/atlas-gtk/src/present.rs:296
+msgid "{0} offers version {1}, {2} only {3}."
+msgstr "{0} offre la versione {1}, {2} solo la {3}."
+
+#: crates/atlas-gtk/src/present.rs:399
+msgid "Added by another app"
+msgstr "Aggiunta da un’altra applicazione"
+
+#: crates/atlas-gtk/src/present.rs:411
+msgid "Choose GitHub or a direct address to get updates"
+msgstr "Scegli GitHub o un indirizzo diretto per ricevere aggiornamenti"
+
+#: crates/atlas-gtk/src/present.rs:416
+#: crates/atlas-gtk/src/present.rs:420
+msgid "Added to the file by the developer"
+msgstr "Aggiunta al file dallo sviluppatore"
+
+#: crates/atlas-gtk/src/present.rs:422
+msgid "{0} (not supported)"
+msgstr "{0} (non supportato)"
+
+#: crates/atlas-gtk/src/present.rs:423
+msgid "No update information"
+msgstr "Nessuna informazione di aggiornamento"
+
+#: crates/atlas-gtk/src/present.rs:430
+msgid "None"
+msgstr "Nessuna"
+
+#: crates/atlas-gtk/src/present.rs:432
+msgid "{n} variable"
+msgid_plural "{n} variables"
+msgstr[0] "{n} variabile"
+msgstr[1] "{n} variabili"
+
+#: crates/atlas-gtk/src/present.rs:449
+msgid "{0} · Update available"
+msgstr "{0} · Aggiornamento disponibile"
+
+#: crates/atlas-gtk/src/present.rs:459
+msgid "Apps"
+msgstr "Applicazioni"
+
+#: crates/atlas-gtk/src/present.rs:460
+msgid "Apps ({0})"
+msgstr "Applicazioni ({0})"
+
+#: crates/atlas-gtk/src/present.rs:469
+msgid "Apps, system components and your AppImages"
+msgstr "Applicazioni, componenti di sistema e le tue AppImage"
+
+#: crates/atlas-gtk/src/present.rs:475
+msgid "{n} Update Available"
+msgid_plural "{n} Updates Available"
+msgstr[0] "{n} aggiornamento disponibile"
+msgstr[1] "{n} aggiornamenti disponibili"
+
+#: crates/atlas-gtk/src/settings.rs:89
+msgid "Reset Settings?"
+msgstr "Ripristinare le impostazioni?"
+
+#: crates/atlas-gtk/src/settings.rs:90
+msgid "All settings return to their default values."
+msgstr "Tutte le impostazioni verranno ripristinate ai valori predefiniti."
+
+#: crates/atlas-gtk/src/settings.rs:92
+msgid "Reset"
+msgstr "Ripristina"
+
+#: crates/atlas-gtk/src/settings.rs:133
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: crates/atlas-gtk/src/settings.rs:136
+msgid "Language"
+msgstr "Lingua"
+
+#: crates/atlas-gtk/src/settings.rs:137
+msgid "Changes take effect when you restart Atlas"
+msgstr "Le modifiche avranno effetto al riavvio di Atlas"
+
+#: crates/atlas-gtk/src/settings.rs:149
+msgid "Theme"
+msgstr "Tema"
+
+#: crates/atlas-gtk/src/settings.rs:150
+msgid "System follows the desktop's light or dark style"
+msgstr "«Sistema» segue lo stile chiaro o scuro del desktop"
+
+#: crates/atlas-gtk/src/settings.rs:164
+msgid "Packages"
+msgstr "Pacchetti"
+
+#: crates/atlas-gtk/src/settings.rs:165
+msgid "Which packages the store shows"
+msgstr "Pacchetti mostrati nel negozio"
+
+#: crates/atlas-gtk/src/settings.rs:172
+msgid "Needs Flatpak, which is not installed"
+msgstr "Richiede Flatpak, che non è installato"
+
+#: crates/atlas-gtk/src/settings.rs:188
+msgid "Needs snapd, which is not installed"
+msgstr "Richiede snapd, che non è installato"
+
+#: crates/atlas-gtk/src/settings.rs:212
+msgid "Preferred Format"
+msgstr "Formato preferito"
+
+#: crates/atlas-gtk/src/settings.rs:213
+msgid "Ranked higher, and selected first unless another format is installed"
+msgstr "Ha la precedenza e viene preselezionato, a meno che non sia installato un altro formato"
+
+#: crates/atlas-gtk/src/settings.rs:230
+msgid "Only Verified Publishers"
+msgstr "Solo autori verificati"
+
+#: crates/atlas-gtk/src/settings.rs:231
+msgid ""
+"Hide apps whose publisher is not verified by Flathub or the Snap Store, or that do not come from "
+"your distribution; installed apps stay visible"
+msgstr "Nascondi le applicazioni il cui editore non è verificato da Flathub o dallo Snap Store, o che non provengono dalla distribuzione. Le applicazioni installate restano visibili."
+
+#: crates/atlas-gtk/src/settings.rs:243
+msgid "Check for Updates Automatically"
+msgstr "Cerca aggiornamenti automaticamente"
+
+#: crates/atlas-gtk/src/settings.rs:244
+msgid "Updates are only looked for; installing them always waits for you"
+msgstr "Vengono solo cercati; l'installazione attende sempre la tua conferma"
+
+#: crates/atlas-gtk/src/settings.rs:253
+msgid "Allow Notifications"
+msgstr "Consenti notifiche"
+
+#: crates/atlas-gtk/src/settings.rs:265
+msgid "Reset to Defaults"
+msgstr "Ripristina valori predefiniti"
+
+#: crates/atlas-gtk/src/updates.rs:201
+msgid "Could not check updates for {0}"
+msgstr "Impossibile verificare gli aggiornamenti per {0}"
+
+#: crates/atlas-gtk/src/updates.rs:334
+msgid "Update Check Incomplete"
+msgstr "Verifica degli aggiornamenti incompleta"
+
+#: crates/atlas-gtk/src/updates.rs:334
+msgid "Restart Required"
+msgstr "Riavvio necessario"
+
+#: crates/atlas-gtk/src/updates.rs:334
+msgid "Everything Is Up to Date"
+msgstr "È tutto aggiornato"
+
+#: crates/atlas-gtk/src/updates.rs:340
+msgid "Checking…"
+msgstr "Verifica…"
+
+#: crates/atlas-gtk/src/updates.rs:340
+#: crates/atlas-gtk/src/updates.rs:388
+msgid "Check Again"
+msgstr "Verifica di nuovo"
+
+#: crates/atlas-gtk/src/updates.rs:400
+msgid "Update All"
+msgstr "Aggiorna tutto"
+
+#: crates/atlas-gtk/src/viewer.rs:61
+msgid "Screenshots"
+msgstr "Schermate"

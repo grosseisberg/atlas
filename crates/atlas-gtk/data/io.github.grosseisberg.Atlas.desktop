@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Atlas
+GenericName=App Store
+GenericName[de]=Software-Shop
+GenericName[fr]=Logithèque
+GenericName[it]=Negozio di applicazioni
+GenericName[pt]=Loja de aplicações
+Comment=Install Flatpak, Snap and APT apps and manage AppImages
+Comment[de]=Flatpak-, Snap- und APT-Anwendungen installieren und AppImages verwalten
+Comment[fr]=Installer des applications Flatpak, Snap et APT et gérer les AppImages
+Comment[it]=Installa applicazioni Flatpak, Snap e APT e gestisci le AppImage
+Comment[pt]=Instalar aplicações Flatpak, Snap e APT e gerir AppImages
+Exec=atlas %F
+Icon=io.github.grosseisberg.Atlas
+Terminal=false
+Categories=System;PackageManager;GTK;
+Keywords=store;software;apps;flatpak;snap;apt;deb;appimage;install;
+Keywords[de]=Shop;Software;Anwendungen;Apps;Flatpak;Snap;APT;deb;AppImage;installieren;
+Keywords[fr]=logithèque;logiciels;applications;Flatpak;Snap;APT;deb;AppImage;installer;
+Keywords[it]=negozio;software;applicazioni;app;Flatpak;Snap;APT;deb;AppImage;installare;
+Keywords[pt]=loja;software;aplicações;Flatpak;Snap;APT;deb;AppImage;instalar;
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;application/vnd.debian.binary-package;
+StartupNotify=true
+StartupWMClass=io.github.grosseisberg.Atlas
+X-GNOME-UsesNotifications=true

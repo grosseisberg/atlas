@@ -1,0 +1,31 @@
+#!/bin/sh
+# Runs after installing the .deb ("configure") and the .rpm (a number).
+#
+# Snaps are updated from Atlas, not by snapd on its own (ADR-062). Once this
+# worked it is not repeated, so an administrator can undo it for good. Until
+# then every update of Atlas tries again: snapd may be installed later.
+set -e
+
+STAMP=/var/lib/atlas-store/snap-refresh
+
+hold_snaps() {
+    case "$(cat "$STAMP" 2>/dev/null)" in
+        held | own) return 0 ;;
+    esac
+    result=none
+    if command -v snap >/dev/null 2>&1; then
+        if [ "$(timeout 30 snap get system refresh.hold 2>/dev/null)" = forever ]; then
+            # Somebody else wanted this; removing Atlas must not undo it.
+            result=own
+        elif timeout 60 snap set system refresh.hold=forever >/dev/null 2>&1; then
+            result=held
+        fi
+    fi
+    mkdir -p "${STAMP%/*}"
+    echo "$result" >"$STAMP"
+}
+
+case "$1" in
+    # Not worth failing the installation: the next update tries again.
+    configure | [0-9]*) hold_snaps || true ;;
+esac

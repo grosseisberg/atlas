@@ -1,0 +1,64 @@
+#compdef atlas
+
+_atlas() {
+    local -a commands store
+    commands=(
+        'search:Search the store'
+        'show:Show the details and permissions of an app'
+        'install:Install apps, package files or AppImages'
+        'remove:Remove installed apps'
+        'update:Update everything, or only the named apps'
+        'list:List installed apps'
+        'run:Open an installed app'
+        'discover:Show picks and popular apps, or a category'
+        'clean:Remove Flatpak runtimes nothing uses'
+        'appimage:List AppImages, or set their update source and launch options'
+        'config:Show or change the settings'
+        'help:Show the help'
+        'version:Show the version'
+    )
+    store=(
+        '(--snap --apt --rpm --appimage)--flatpak[use only Flatpak]'
+        '(--flatpak --apt --rpm --appimage)--snap[use only Snap]'
+        '(--flatpak --snap --rpm --appimage)--apt[use only APT]'
+        '(--flatpak --snap --apt --appimage)--rpm[use only RPM]'
+    )
+    local appimage='(--flatpak --snap --apt --rpm)--appimage[use only AppImages]'
+    local -a yes_options limit
+    yes_options=('-y[do not ask for confirmation]')
+    limit=('-n[show at most this many results]:number:')
+
+    if ((CURRENT == 2)); then
+        _describe command commands
+        _files
+        return
+    fi
+    local command=$words[2]
+    shift words
+    ((CURRENT--))
+    case $command in
+        search) _arguments $store $limit '*:text:' ;;
+        show) _arguments $store $appimage '1:app:' ;;
+        install) _arguments $store $yes_options '*:app or file:_files' ;;
+        remove)
+            _arguments $store $appimage $yes_options \
+                '--keep-file[keep the file of a removed AppImage]' '*:app:' ;;
+        update)
+            _arguments $store $appimage \
+                '--check[only list updates, install nothing]' '*:app:(system)' ;;
+        list) _arguments $store $appimage ;;
+        run) _arguments $store $appimage '1:app:' ;;
+        discover)
+            _arguments $limit \
+                '1:category:(office graphics audiovideo network development game education science system utility)' ;;
+        clean) _arguments $yes_options ;;
+        appimage)
+            _arguments '--reset[go back to the default]' \
+                '1:option:(source args env)' '*:value:' ;;
+        config)
+            _arguments '1:key:($(atlas config 2>/dev/null | cut -d" " -f1))' '2:value:' ;;
+        help) _describe command commands ;;
+    esac
+}
+
+_atlas "$@"

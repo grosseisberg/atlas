@@ -1,0 +1,23 @@
+#!/bin/sh
+# Runs before removing the .deb ("remove") and the .rpm (0), and before
+# updates, which change nothing.
+#
+# Without Atlas nobody would update the snaps, so snapd does it again, unless
+# somebody else told it not to (ADR-062).
+set -e
+
+STAMP=/var/lib/atlas-store/snap-refresh
+
+release_snaps() {
+    [ -e "$STAMP" ] || return 0
+    if [ "$(cat "$STAMP")" = held ] && command -v snap >/dev/null 2>&1 &&
+        [ "$(timeout 30 snap get system refresh.hold 2>/dev/null)" = forever ]; then
+        timeout 60 snap unset system refresh.hold >/dev/null 2>&1 || true
+    fi
+    rm -f "$STAMP"
+    rmdir "${STAMP%/*}" 2>/dev/null || true
+}
+
+case "$1" in
+    remove | 0) release_snaps || true ;;
+esac

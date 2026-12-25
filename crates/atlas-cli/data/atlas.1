@@ -1,0 +1,158 @@
+.TH ATLAS 1 "2026-12-23" "Atlas" "User Commands"
+.SH NAME
+atlas \- app store for Flatpak, Snap, APT, RPM and AppImages
+.SH SYNOPSIS
+.B atlas
+.RI [ file ...]
+.br
+.B atlas
+.I command
+.RI [ options ]
+.RI [ arguments ]
+.SH DESCRIPTION
+Without a command,
+.B atlas
+opens its window; package files and AppImages given as arguments are offered
+for installation there. With a command it works in the terminal.
+.PP
+Apps go by their name or id, in any case.
+Only an exact name or id is taken as is.
+For anything else Atlas lists what comes close and lets you choose; without a
+terminal the list is part of the error.
+.PP
+When an app comes in several formats, the first one of the setting
+.B formats.priority
+is installed.
+.SH COMMANDS
+.TP
+.BI search " text" ...
+Search the store. In a terminal the matches are numbered, best match last;
+type one or more numbers to install, or Enter to quit. \(OK marks installed apps, \(ua apps with
+an update.
+.B verified
+after a format means that the publisher is verified there.
+.TP
+.BI show " app"
+Show formats, versions, description, publisher and permissions of an app.
+.TP
+.BI install " app" "|\fIfile\fR..."
+Install apps, downloaded
+.B .deb
+or
+.B .rpm
+files, or AppImages. AppImages move to the directory in
+.B appimage.install_dir
+and join the app menu.
+.TP
+.BI remove " app" ...
+Remove installed apps. Other packages that depend on them and go too are
+listed first.
+.TP
+.BR update " [\fIapp\fR|" system ]...
+Look for updates and install them, all or only the named ones.
+.B system
+stands for the system's packages and components.
+.TP
+.B list
+List installed apps and AppImages.
+.TP
+.BI run " app"
+Open an installed app.
+.TP
+.BR discover " [\fIcategory\fR]"
+Show editors' picks, popular and trending apps, or the apps of a category.
+.TP
+.B clean
+Remove Flatpak runtimes no app uses any more.
+.TP
+.B appimage
+List AppImages, including files that are not in the app menu yet.
+.TP
+.BR "appimage source" " \fIapp\fR [\fIaddress\fR]"
+Show or set where updates come from: a GitHub repository, a
+.B .zsync
+address or AppImage update information.
+.TP
+.BR "appimage args" " \fIapp\fR [\fIargument\fR]..."
+Show or set the arguments the app starts with. Put
+.B \-\-
+before arguments that begin with a hyphen.
+.TP
+.BR "appimage env" " \fIapp\fR [\fINAME=value\fR]..."
+Show, add or change environment variables the app starts with.
+.TP
+.BR config " [\fIkey\fR] [\fIvalue\fR]"
+Show all settings or one, or change one. Lists are separated by commas.
+.TP
+.BR help " [\fIcommand\fR]"
+Explain the commands or one of them.
+.TP
+.B version
+Show the version.
+.SH OPTIONS
+Each command takes the options that make sense for it; see
+.BI "atlas help " command\fR.
+.TP
+.BR \-\-flatpak ", " \-\-snap ", " \-\-apt ", " \-\-rpm ", " \-\-appimage
+Use only this format.
+.TP
+.B \-y
+Do not ask for confirmation. Needed where nobody can answer, such as in scripts.
+.TP
+.B \-\-check
+With
+.BR update :
+only list the updates.
+.TP
+.BI \-n " number"
+Show at most this many results.
+.TP
+.B \-\-keep\-file
+With
+.BR remove :
+take an AppImage out of the app menu but keep its file.
+.TP
+.B \-\-reset
+With
+.BR appimage :
+go back to the file's own update source, no arguments or no variables.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Something failed or was declined.
+.TP
+.B 2
+The command line is wrong.
+.TP
+.B 3
+No such app, file, category or setting.
+.TP
+.B 130
+Cancelled with Ctrl+C.
+.SH ENVIRONMENT
+.TP
+.B ATLAS_CONFIG
+Another configuration file.
+.TP
+.B NO_COLOR
+Turns colours off when not empty.
+.SH FILES
+.TP
+.I ~/.config/atlas/config.toml
+The settings, shared with the window.
+.TP
+.I ~/.cache/atlas/
+Saved catalogs. Commands use them for a day before loading them again.
+.SH EXAMPLES
+.nf
+atlas search photo editor
+atlas install gimp \-\-flatpak
+atlas update \-\-check
+atlas config formats.priority snap,flatpak
+atlas appimage args MyApp \-\- \-\-no\-sandbox
+.fi
+.SH BUGS
+https://github.com/grosseisberg/atlas/issues

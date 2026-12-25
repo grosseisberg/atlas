@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for available Atlas updates
+
+[Service]
+Type=oneshot
+Environment=ATLAS_SCHEDULED_CHECK=1
+ExecStart=/usr/bin/atlas
+TimeoutStartSec=15min

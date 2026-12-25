@@ -1,0 +1,44 @@
+<div align="center">
+
+<img src="crates/atlas-gtk/data/icons/hicolor/scalable/apps/io.github.grosseisberg.Atlas.svg" width="144" alt="Atlas icon">
+
+# Atlas
+
+**All your Linux apps. One beautiful store.**
+
+Flatpak, Snap, APT and RPM together in one fast, simple app.
+
+### [Download](https://github.com/grosseisberg/atlas/releases/latest)
+
+Atlas is in beta. If something does not work, please [tell us](https://github.com/grosseisberg/atlas/issues).
+
+<img src="docs/images/discover.png" width="820" alt="The Atlas home page with categories, editors' picks and popular apps">
+
+</div>
+
+## Why Atlas?
+
+- **One store for every format.** Atlas picks the format you prefer, and you can always switch.
+- **Search that understands you.** Instant results, even with typos.
+- **Update everything together.** Your apps and your system, on one page.
+- **AppImages, finally at home.** Add them to your app menu, update and remove them like any other app.
+- **Loves the terminal too.** `atlas install gimp` just works.
+
+<p align="center">
+  <img src="docs/images/app.png" width="49%" alt="An app page with screenshots and a choice of Flatpak, Snap or APT">
+  <img src="docs/images/search.png" width="49%" alt="Search finding the right app despite a typo">
+</p>
+
+## Get Atlas
+
+[Download](https://github.com/grosseisberg/atlas/releases/latest) the file for your system and open it:
+
+- **Ubuntu 24.04+ / Debian 13+:** `.deb`
+- **Fedora:** `.rpm`
+
+Available in English, French, German, Italian, Portuguese and Spanish.
+
+---
+
+Found a bug or have an idea? [Tell us](https://github.com/grosseisberg/atlas/issues).
+Atlas is free and open source ([GPL-3.0-or-later](LICENSE)). Want to build it yourself? See [Building Atlas](docs/BUILDING.md).

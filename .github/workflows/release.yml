@@ -1,0 +1,70 @@
+# Builds, signs and publishes the packages of a version tag (ADR-064).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Nobody can download from a private repository.
+    if: ${{ !github.event.repository.private }}
+    # The oldest supported system (ADR-057); the program also runs on Fedora.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the version
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - name: Install the build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo install --locked cargo-deb cargo-generate-rpm
+      - name: Build the packages
+        run: |
+          scripts/build-release.sh deb
+          scripts/build-release.sh rpm
+          mkdir dist
+          cp target/debian/atlas_*.deb target/generate-rpm/atlas-store-*.rpm dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist
+          if-no-files-found: error
+
+  # Separate, so that no code of a dependency runs near the key.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Sign the release
+        env:
+          RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$RELEASE_KEY" >"$RUNNER_TEMP/key.pem"
+          RELEASE_KEY_FILE="$RUNNER_TEMP/key.pem" scripts/sign-release.sh dist
+          rm "$RUNNER_TEMP/key.pem"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          awk -v start="## [$version]" \
+            'index($0, start) == 1 { on = 1; next } on && /^## \[/ { exit } on' \
+            CHANGELOG.md >"$RUNNER_TEMP/notes.md"
+          # The files are uploaded before the release becomes visible.
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --latest \
+            --title "Atlas $version" --notes-file "$RUNNER_TEMP/notes.md"
