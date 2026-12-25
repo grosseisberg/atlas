@@ -1,5 +1,6 @@
 # Builds, signs and publishes the packages of a version tag (ADR-064).
 name: Release
+run-name: Release ${{ github.ref_name }}
 
 on:
   push:
@@ -22,7 +23,10 @@ jobs:
           sudo apt-get install -y libgtk-4-dev libadwaita-1-dev
           rustup toolchain install stable --profile minimal
           rustup default stable
-          cargo install --locked cargo-deb cargo-generate-rpm
+      - name: Install the packaging tools
+        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+        with:
+          tool: cargo-deb@3.8.0,cargo-generate-rpm@0.21.1
       - name: Build the packages
         run: |
           scripts/build-release.sh deb
