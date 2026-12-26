@@ -1,15 +1,17 @@
 #!/bin/sh
 # Runs after installing the .deb ("configure") and the .rpm (a number).
 #
-# Snaps are updated from Atlas, not by snapd on its own (ADR-062). Once this
-# worked it is not repeated, so an administrator can undo it for good. Until
-# then every update of Atlas tries again: snapd may be installed later.
+# Atlas is the only one to install updates (ADR-062, ADR-068): the automatic
+# updates of snapd, APT and DNF are turned off. What worked once is not
+# repeated, so an administrator can undo it for good. Until then every update
+# of Atlas tries again: snapd, for example, may be installed later.
 set -e
 
-STAMP=/var/lib/atlas-store/snap-refresh
+DIR=/var/lib/atlas-store
+APT_CONF=/etc/apt/apt.conf.d/99atlas-store
 
 hold_snaps() {
-    case "$(cat "$STAMP" 2>/dev/null)" in
+    case "$(cat "$DIR/snap-refresh" 2>/dev/null)" in
         held | own) return 0 ;;
     esac
     result=none
@@ -21,11 +23,51 @@ hold_snaps() {
             result=held
         fi
     fi
-    mkdir -p "${STAMP%/*}"
-    echo "$result" >"$STAMP"
+    echo "$result" >"$DIR/snap-refresh"
+}
+
+# The file overrides the system's own settings without changing them, so
+# deleting it brings them back. APT still looks for updates.
+hold_apt() {
+    [ ! -e "$DIR/apt-updates" ] && [ -d "${APT_CONF%/*}" ] || return 0
+    cat >"$APT_CONF" <<EOF
+// Updates are installed by Atlas. Delete this file to let the system install
+// them on its own again; Atlas does not create it a second time.
+APT::Periodic::Unattended-Upgrade "0";
+EOF
+    chmod 644 "$APT_CONF"
+    echo held >"$DIR/apt-updates"
+}
+
+# Remembers which timers were on.
+hold_dnf() {
+    [ ! -e "$DIR/dnf-timers" ] && [ -d /run/systemd/system ] || return 0
+    timers=
+    for timer in dnf5-automatic.timer dnf-automatic.timer \
+        dnf-automatic-install.timer rpm-ostreed-automatic.timer; do
+        if systemctl is-enabled --quiet "$timer" 2>/dev/null &&
+            systemctl disable --now "$timer" >/dev/null 2>&1; then
+            timers="$timers $timer"
+        fi
+    done
+    [ -z "$timers" ] || echo "$timers" >"$DIR/dnf-timers"
+}
+
+start_maintenance() {
+    [ -d /run/systemd/system ] || return 0
+    systemctl daemon-reload >/dev/null 2>&1
+    [ ! -e "$DIR/maintenance" ] || return 0
+    systemctl enable --now atlas-maintenance.timer >/dev/null 2>&1
+    echo enabled >"$DIR/maintenance"
 }
 
 case "$1" in
-    # Not worth failing the installation: the next update tries again.
-    configure | [0-9]*) hold_snaps || true ;;
+    configure | [0-9]*)
+        # Not worth failing the installation: the next update tries again.
+        mkdir -p "$DIR" || exit 0
+        hold_snaps || true
+        hold_apt || true
+        hold_dnf || true
+        start_maintenance || true
+        ;;
 esac

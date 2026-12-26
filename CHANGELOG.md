@@ -6,6 +6,21 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.62.0] - 2026-12-26
+### Added
+- "Install Updates Automatically" in the preferences, off by default. Atlas then updates apps,
+  the system and itself once a day in the background, and sends one notification when it is
+  done. It waits while the computer runs on battery or the connection is metered.
+
+### Changed
+- Only Atlas installs updates now. The packages turn off the automatic updates of APT
+  (`unattended-upgrades`), DNF and GNOME Software, as they already did for snaps, so nothing
+  changes on your computer without you knowing. **This includes security updates:** install
+  them from the Updates page, or let Atlas do it automatically. Removing Atlas turns the
+  system's own automatic updates back on.
+- On Ubuntu and Debian, Atlas removes old kernels that are no longer needed, which
+  `unattended-upgrades` did before.
+
 ## [0.61.2] - 2026-12-25
 Welcome to the first public beta of Atlas, one app store for all your Linux apps:
 

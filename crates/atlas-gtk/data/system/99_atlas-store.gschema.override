@@ -1,0 +1,3 @@
+# Updates are installed by Atlas, not by GNOME Software (ADR-068).
+[org.gnome.software]
+download-updates=false

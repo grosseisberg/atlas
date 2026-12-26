@@ -85,9 +85,24 @@ or logging out can interrupt operations and discard queued jobs.
 and automatic checks. The packaged builds enable the systemd user timer on
 first launch. Source builds and custom `ATLAS_CONFIG` runs leave it alone.
 Checks run daily by default, with 6-hour, 12-hour and weekly options.
-They use the same update logic as **Check Again** and never install packages.
+They use the same update logic as **Check Again** and never install packages; see below for
+automatic installation.
 Desktop notification actions after exit depend on desktop support.
 
-The packages also stop snapd from updating snaps by itself (`refresh.hold=forever`), so
-their updates wait on the Updates tab. Source builds change nothing on their own.
-`sudo snap unset system refresh.hold` turns it back on; removing the package does too.
+### Who installs updates
+The packages make Atlas the only one to install updates. Source builds change nothing.
+
+| Turned off | How | Turn it back on |
+|---|---|---|
+| snapd | `refresh.hold=forever` | `sudo snap unset system refresh.hold` |
+| APT (`unattended-upgrades`) | `/etc/apt/apt.conf.d/99atlas-store` | delete the file |
+| DNF and rpm-ostree timers | `systemctl disable` | `systemctl enable` |
+| GNOME Software | default of `download-updates` | `gsettings set org.gnome.software download-updates true` |
+
+Atlas does this once, so what you turn back on stays on. Removing the package undoes all of it.
+
+`atlas-maintenance.timer` starts Atlas as root without a window. Once a day it removes old
+kernels (APT only) and, if **Install Updates Automatically** is on, installs all updates. That
+choice applies to the whole computer and is stored in `/var/lib/atlas-store`. AppImages and
+Flatpak apps installed for one user are updated in that user's session.
+`journalctl -u atlas-maintenance` shows what happened.

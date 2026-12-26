@@ -1,0 +1,17 @@
+[Unit]
+Description=Install updates if chosen in Atlas, and remove old kernels
+ConditionACPower=true
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=ATLAS_MAINTENANCE=1 HOME=/root XDG_CACHE_HOME=/var/cache/atlas-store
+ExecStart=/usr/bin/atlas
+StateDirectory=atlas-store
+CacheDirectory=atlas-store
+CacheDirectoryMode=0700
+TimeoutStartSec=6h
+# Stay out of the user's way.
+Nice=19
+CPUWeight=idle
+IOSchedulingClass=idle

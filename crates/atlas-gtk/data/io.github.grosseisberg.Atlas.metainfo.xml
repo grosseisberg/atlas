@@ -61,6 +61,15 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.62.0" date="2026-12-26">
+      <description>
+        <p>You decide when your computer is updated.</p>
+        <ul>
+          <li>Only Atlas installs updates now. The automatic updates of your system are turned off, including security updates, so look at the Updates page regularly.</li>
+          <li>Or let Atlas do it: turn on “Install Updates Automatically” in the preferences. It works quietly in the background and tells you when it is done.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.61.2" date="2026-12-25">
       <description>
         <p>Welcome to the first public beta of Atlas!</p>

@@ -2,22 +2,34 @@
 # Runs before removing the .deb ("remove") and the .rpm (0), and before
 # updates, which change nothing.
 #
-# Without Atlas nobody would update the snaps, so snapd does it again, unless
-# somebody else told it not to (ADR-062).
+# Without Atlas nobody would install updates, so the system does it again,
+# unless somebody else told it not to (ADR-062, ADR-068).
 set -e
 
-STAMP=/var/lib/atlas-store/snap-refresh
+DIR=/var/lib/atlas-store
+APT_CONF=/etc/apt/apt.conf.d/99atlas-store
 
 release_snaps() {
-    [ -e "$STAMP" ] || return 0
-    if [ "$(cat "$STAMP")" = held ] && command -v snap >/dev/null 2>&1 &&
+    if [ "$(cat "$DIR/snap-refresh" 2>/dev/null)" = held ] && command -v snap >/dev/null 2>&1 &&
         [ "$(timeout 30 snap get system refresh.hold 2>/dev/null)" = forever ]; then
-        timeout 60 snap unset system refresh.hold >/dev/null 2>&1 || true
+        timeout 60 snap unset system refresh.hold >/dev/null 2>&1
     fi
-    rm -f "$STAMP"
-    rmdir "${STAMP%/*}" 2>/dev/null || true
+}
+
+release_dnf() {
+    for timer in $(cat "$DIR/dnf-timers" 2>/dev/null); do
+        systemctl enable --now "$timer" >/dev/null 2>&1 || true
+    done
 }
 
 case "$1" in
-    remove | 0) release_snaps || true ;;
+    remove | 0)
+        release_snaps || true
+        release_dnf || true
+        rm -f "$APT_CONF"
+        if [ -d /run/systemd/system ]; then
+            systemctl disable --now atlas-maintenance.timer >/dev/null 2>&1 || true
+        fi
+        rm -rf "$DIR" /var/cache/atlas-store
+        ;;
 esac

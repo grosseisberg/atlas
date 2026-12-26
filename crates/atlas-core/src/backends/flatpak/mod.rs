@@ -393,6 +393,19 @@ impl Backend for FlatpakBackend {
     }
 }
 
+/// Updates everything in the user's own installation and returns how many
+/// apps had an update. Only the user's session can do this (ADR-068).
+pub(crate) async fn update_user_apps() -> Result<u64> {
+    let columns = format!("--columns={}", cli::UPDATE_COLUMNS);
+    let listed = run(&["remote-ls", "--user", "--updates", &columns]).await?;
+    let updates = cli::parse_updates(&listed);
+    if updates.apps.is_empty() && updates.runtimes.is_empty() {
+        return Ok(0);
+    }
+    run(&["update", "--user", "--noninteractive", "-y"]).await?;
+    Ok(updates.apps.len() as u64)
+}
+
 /// Prefer transaction planning. Older minimal installations can still
 /// report directly changed refs through the CLI.
 async fn pending_updates() -> Result<cli::Updates> {

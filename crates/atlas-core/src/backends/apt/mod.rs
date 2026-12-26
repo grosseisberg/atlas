@@ -216,6 +216,50 @@ impl AptBackend {
     }
 }
 
+/// Removes kernels that APT no longer needs. It never lists the running one
+/// or the newest ones. Ubuntu leaves this to `unattended-upgrades`, which Atlas
+/// turns off (ADR-068); other unused packages stay, as they do there.
+pub(crate) async fn remove_old_kernels() -> Result<()> {
+    let output = tokio::process::Command::new("apt-get")
+        .args(["--simulate", "autoremove"])
+        .env("LC_ALL", "C")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .await
+        .map_err(|e| AtlasError::io("apt-get", e))?;
+    if !output.status.success() {
+        return Err(AtlasError::CommandFailed {
+            command: "apt-get --simulate autoremove".into(),
+            code: output.status.code(),
+            stderr: String::from_utf8_lossy(&output.stderr).trim().to_owned(),
+        });
+    }
+    let kernels = old_kernels(&String::from_utf8_lossy(&output.stdout));
+    if kernels.is_empty() {
+        return Ok(());
+    }
+    eprintln!("atlas: removing old kernels: {}", kernels.join(" "));
+    PackageKit::connect(PackageFormat::Apt)
+        .await?
+        .remove_exactly(&kernels)
+        .await
+}
+
+/// Kernel packages of one version (`linux-image-7.0.0-42-generic`) among the
+/// removals `apt-get` simulated.
+fn old_kernels(simulation: &str) -> Vec<String> {
+    let versioned = |name: &str| {
+        name.split('-')
+            .any(|part| part.contains('.') && part.starts_with(|c: char| c.is_ascii_digit()))
+    };
+    simulation
+        .lines()
+        .filter_map(|line| line.strip_prefix("Remv ")?.split_whitespace().next())
+        .filter(|name| name.starts_with("linux-") && versioned(name))
+        .map(str::to_owned)
+        .collect()
+}
+
 #[async_trait]
 impl Backend for AptBackend {
     fn format(&self) -> PackageFormat {

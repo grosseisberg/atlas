@@ -22,6 +22,7 @@ Atlas is in beta. If something does not work, please [tell us](https://github.co
 - **AppImages, finally at home.** Add them to your app menu, update and remove them like any other app.
 - **Search that understands you.** Instant results, even with typos.
 - **Update everything together.** Your apps and your system, on one page.
+- **Updates on your terms.** Atlas replaces the automatic updates of your system, security updates included: install them when it suits you, or let Atlas do it quietly in the background.
 - **Loves the terminal too.** `atlas install gimp` just works.
 
 <p align="center">

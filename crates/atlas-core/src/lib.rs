@@ -5,6 +5,7 @@
 //! app permissions and user configuration.
 
 pub mod appimage;
+pub mod auto_update;
 pub mod backends;
 pub mod cache;
 pub mod catalog;

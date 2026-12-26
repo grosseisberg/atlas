@@ -7,6 +7,7 @@
 //! saves and applies it; if that fails, the window sends the old config back
 //! with [`Input::Set`].
 
+use atlas_core::auto_update;
 use atlas_core::backends::{is_present, native_format, usable_formats};
 use atlas_core::config::{Config, Theme};
 use atlas_core::i18n::gettext;
@@ -17,6 +18,11 @@ use relm4::prelude::*;
 
 pub struct SettingsDialog {
     config: Config,
+    /// Applies to the whole computer, so it is not part of the config
+    /// (ADR-068).
+    automatic_install: bool,
+    /// The password dialog is open.
+    changing_install: bool,
 }
 
 #[derive(Debug)]
@@ -30,6 +36,7 @@ pub enum Input {
     Language(u32),
     Notifications(bool),
     AutomaticCheck(bool),
+    AutomaticInstall(bool),
     /// Ask before resetting every setting.
     Reset,
     ResetConfirmed,
@@ -98,6 +105,21 @@ impl SettingsDialog {
             input.emit(Input::ResetConfirmed);
         });
         dialog.present(Some(root));
+    }
+
+    /// Turning it on or off needs an administrator; the switch shows what
+    /// came of it.
+    fn set_automatic_install(&mut self, on: bool, sender: &ComponentSender<Self>) {
+        if self.changing_install || on == auto_update::is_enabled() {
+            return;
+        }
+        self.automatic_install = on;
+        self.changing_install = true;
+        sender.spawn_oneshot_command(move || {
+            if let Err(e) = auto_update::set_enabled(on) {
+                eprintln!("atlas: automatic updates: {e}");
+            }
+        });
     }
 
     /// Applies `change` to a copy of the config and reports it.
@@ -241,13 +263,26 @@ impl Component for SettingsDialog {
                 add = &adw::PreferencesGroup {
                     add = &adw::SwitchRow {
                         set_title: gettext("Check for Updates Automatically"),
-                        set_subtitle: gettext("Updates are only looked for; installing them always waits for you"),
+                        set_subtitle: gettext("At startup and in the background"),
                         #[watch]
                         #[block_signal(automatic_check_handler)]
                         set_active: model.config.updates.automatic_check,
                         connect_active_notify[sender] => move |row| {
                             sender.input(Input::AutomaticCheck(row.is_active()));
                         } @automatic_check_handler,
+                    },
+                    add = &adw::SwitchRow {
+                        set_visible: auto_update::is_available(),
+                        set_title: gettext("Install Updates Automatically"),
+                        set_subtitle: gettext("Quietly in the background, for everyone who uses this computer; you are told when it is done"),
+                        #[watch]
+                        #[block_signal(automatic_install_handler)]
+                        set_active: model.automatic_install,
+                        #[watch]
+                        set_sensitive: !model.changing_install,
+                        connect_active_notify[sender] => move |row| {
+                            sender.input(Input::AutomaticInstall(row.is_active()));
+                        } @automatic_install_handler,
                     },
                     add = &adw::SwitchRow {
                         set_title: gettext("Allow Notifications"),
@@ -277,7 +312,11 @@ impl Component for SettingsDialog {
         root: Self::Root,
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
-        let model = SettingsDialog { config };
+        let model = SettingsDialog {
+            config,
+            automatic_install: auto_update::is_enabled(),
+            changing_install: false,
+        };
         let widgets = view_output!();
         ComponentParts { model, widgets }
     }
@@ -288,6 +327,7 @@ impl Component for SettingsDialog {
             Input::AutomaticCheck(on) => {
                 self.change(&sender, |c| c.updates.automatic_check = on);
             }
+            Input::AutomaticInstall(on) => self.set_automatic_install(on, &sender),
             Input::Set(config) => self.config = config,
             Input::FormatEnabled(format, enabled) => {
                 self.change(&sender, |c| c.formats.set_enabled(format, enabled));
@@ -309,7 +349,17 @@ impl Component for SettingsDialog {
                 }
             }
             Input::Reset => Self::confirm_reset(root, &sender),
-            Input::ResetConfirmed => self.change(&sender, |c| *c = Config::default()),
+            Input::ResetConfirmed => {
+                self.change(&sender, |c| *c = Config::default());
+                self.set_automatic_install(false, &sender);
+            }
         }
+    }
+
+    /// The password dialog was answered.
+    fn update_cmd(&mut self, (): (), _: ComponentSender<Self>, _: &Self::Root) {
+        self.changing_install = false;
+        self.automatic_install = auto_update::is_enabled();
+        crate::background::configure_timer(self.config.background_checks());
     }
 }

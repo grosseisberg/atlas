@@ -1,0 +1,23 @@
+#!/bin/sh
+# Turns the automatic installation of updates on or off for this computer.
+# Atlas runs it through pkexec (ADR-068).
+set -eu
+umask 022
+
+dir=/var/lib/atlas-store
+
+case "${1:-}" in
+    on)
+        mkdir -p "$dir"
+        : >"$dir/automatic-updates"
+        # Start now instead of a day after the last run.
+        rm -f "$dir/last-run"
+        systemctl start --no-block atlas-maintenance.service
+        ;;
+    # A run in progress stops after the current update.
+    off) rm -f "$dir/automatic-updates" ;;
+    *)
+        echo "usage: $0 on|off" >&2
+        exit 2
+        ;;
+esac

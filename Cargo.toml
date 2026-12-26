@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/atlas-cli", "crates/atlas-core", "crates/atlas-gtk", "crates/atlas-i18n"]
 
 [workspace.package]
-version = "0.61.2"
+version = "0.62.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/grosseisberg/atlas"

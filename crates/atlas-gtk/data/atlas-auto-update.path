@@ -1,0 +1,9 @@
+[Unit]
+Description=Notice updates installed by Atlas in the background
+
+[Path]
+PathChanged=/var/lib/atlas-store/last-updates
+Unit=atlas-update-check.service
+
+[Install]
+WantedBy=default.target

@@ -69,7 +69,8 @@ install_dir = "~/AppImages"
 
 [updates]
 # Look for updates by itself: at startup and in the background.
-# Atlas never installs updates without asking; "false" leaves checking to you.
+# "false" leaves checking to you. Installing them automatically is a choice for
+# the whole computer and is made in the preferences, not here.
 automatic_check = true
 
 [notifications]
@@ -108,8 +109,8 @@ impl Config {
     }
 }
 
-/// Update checking. Atlas only looks for updates on its own; installing them
-/// always waits for the user.
+/// Update checking. Installing updates automatically is not a setting of one
+/// user, see [`crate::auto_update`].
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UpdatesConfig {

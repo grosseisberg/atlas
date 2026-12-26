@@ -1,0 +1,11 @@
+[Unit]
+Description=Regular maintenance by Atlas
+
+[Timer]
+# Atlas works once a day; the other runs make up for missed ones.
+OnActiveSec=10min
+OnCalendar=*-*-* 00/6:00:00
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

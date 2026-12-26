@@ -472,17 +472,17 @@ msgstr "«{0}» non è un numero dell’elenco"
 msgid "↑ has an update: atlas update"
 msgstr "↑ ha un aggiornamento: atlas update"
 
-#: crates/atlas-core/src/config.rs:423
+#: crates/atlas-core/src/config.rs:424
 #: crates/atlas-core/src/discover/mod.rs:66
 #: crates/atlas-core/src/text.rs:406
 msgid "System"
 msgstr "Sistema"
 
-#: crates/atlas-core/src/config.rs:424
+#: crates/atlas-core/src/config.rs:425
 msgid "Light"
 msgstr "Chiaro"
 
-#: crates/atlas-core/src/config.rs:425
+#: crates/atlas-core/src/config.rs:426
 msgid "Dark"
 msgstr "Scuro"
 
@@ -1216,7 +1216,7 @@ msgstr "Rimuovere gli ambienti di esecuzione inutilizzati?"
 #: crates/atlas-gtk/src/detail.rs:1055
 #: crates/atlas-gtk/src/installed.rs:272
 #: crates/atlas-gtk/src/package_file.rs:131
-#: crates/atlas-gtk/src/settings.rs:92
+#: crates/atlas-gtk/src/settings.rs:99
 #: crates/atlas-gtk/src/updates.rs:290
 msgid "Cancel"
 msgstr "Annulla"
@@ -1297,7 +1297,7 @@ msgid "Installed"
 msgstr "Installate"
 
 #: crates/atlas-gtk/src/app.rs:1814
-#: crates/atlas-gtk/src/settings.rs:128
+#: crates/atlas-gtk/src/settings.rs:150
 msgid "Preferences"
 msgstr "Preferenze"
 
@@ -1552,11 +1552,21 @@ msgstr "Impossibile elencare le AppImage"
 msgid "{0} is not a usable AppImage"
 msgstr "{0} non è un’AppImage utilizzabile"
 
-#: crates/atlas-gtk/src/background.rs:108
+#: crates/atlas-gtk/src/background.rs:120
 msgid "{n} update available"
 msgid_plural "{n} updates available"
 msgstr[0] "{n} aggiornamento disponibile"
 msgstr[1] "{n} aggiornamenti disponibili"
+
+#: crates/atlas-gtk/src/background.rs:283
+msgid "{n} update installed"
+msgid_plural "{n} updates installed"
+msgstr[0] "{n} aggiornamento installato"
+msgstr[1] "{n} aggiornamenti installati"
+
+#: crates/atlas-gtk/src/background.rs:285
+msgid "Restart the computer to finish."
+msgstr "Riavvii il computer per completare."
 
 #: crates/atlas-gtk/src/detail.rs:206
 msgid "Starts once the installed apps are checked"
@@ -1807,85 +1817,93 @@ msgid_plural "{n} Updates Available"
 msgstr[0] "{n} aggiornamento disponibile"
 msgstr[1] "{n} aggiornamenti disponibili"
 
-#: crates/atlas-gtk/src/settings.rs:89
+#: crates/atlas-gtk/src/settings.rs:96
 msgid "Reset Settings?"
 msgstr "Ripristinare le impostazioni?"
 
-#: crates/atlas-gtk/src/settings.rs:90
+#: crates/atlas-gtk/src/settings.rs:97
 msgid "All settings return to their default values."
 msgstr "Tutte le impostazioni verranno ripristinate ai valori predefiniti."
 
-#: crates/atlas-gtk/src/settings.rs:92
+#: crates/atlas-gtk/src/settings.rs:99
 msgid "Reset"
 msgstr "Ripristina"
 
-#: crates/atlas-gtk/src/settings.rs:133
+#: crates/atlas-gtk/src/settings.rs:155
 msgid "Appearance"
 msgstr "Aspetto"
 
-#: crates/atlas-gtk/src/settings.rs:136
+#: crates/atlas-gtk/src/settings.rs:158
 msgid "Language"
 msgstr "Lingua"
 
-#: crates/atlas-gtk/src/settings.rs:137
+#: crates/atlas-gtk/src/settings.rs:159
 msgid "Changes take effect when you restart Atlas"
 msgstr "Le modifiche avranno effetto al riavvio di Atlas"
 
-#: crates/atlas-gtk/src/settings.rs:149
+#: crates/atlas-gtk/src/settings.rs:171
 msgid "Theme"
 msgstr "Tema"
 
-#: crates/atlas-gtk/src/settings.rs:150
+#: crates/atlas-gtk/src/settings.rs:172
 msgid "System follows the desktop's light or dark style"
 msgstr "«Sistema» segue lo stile chiaro o scuro del desktop"
 
-#: crates/atlas-gtk/src/settings.rs:164
+#: crates/atlas-gtk/src/settings.rs:186
 msgid "Packages"
 msgstr "Pacchetti"
 
-#: crates/atlas-gtk/src/settings.rs:165
+#: crates/atlas-gtk/src/settings.rs:187
 msgid "Which packages the store shows"
 msgstr "Pacchetti mostrati nel negozio"
 
-#: crates/atlas-gtk/src/settings.rs:172
+#: crates/atlas-gtk/src/settings.rs:194
 msgid "Needs Flatpak, which is not installed"
 msgstr "Richiede Flatpak, che non è installato"
 
-#: crates/atlas-gtk/src/settings.rs:188
+#: crates/atlas-gtk/src/settings.rs:210
 msgid "Needs snapd, which is not installed"
 msgstr "Richiede snapd, che non è installato"
 
-#: crates/atlas-gtk/src/settings.rs:212
+#: crates/atlas-gtk/src/settings.rs:234
 msgid "Preferred Format"
 msgstr "Formato preferito"
 
-#: crates/atlas-gtk/src/settings.rs:213
+#: crates/atlas-gtk/src/settings.rs:235
 msgid "Ranked higher, and selected first unless another format is installed"
 msgstr "Ha la precedenza e viene preselezionato, a meno che non sia installato un altro formato"
 
-#: crates/atlas-gtk/src/settings.rs:230
+#: crates/atlas-gtk/src/settings.rs:252
 msgid "Only Verified Publishers"
 msgstr "Solo autori verificati"
 
-#: crates/atlas-gtk/src/settings.rs:231
+#: crates/atlas-gtk/src/settings.rs:253
 msgid ""
 "Hide apps whose publisher is not verified by Flathub or the Snap Store, or that do not come from "
 "your distribution; installed apps stay visible"
 msgstr "Nascondi le applicazioni il cui editore non è verificato da Flathub o dallo Snap Store, o che non provengono dalla distribuzione. Le applicazioni installate restano visibili."
 
-#: crates/atlas-gtk/src/settings.rs:243
+#: crates/atlas-gtk/src/settings.rs:265
 msgid "Check for Updates Automatically"
 msgstr "Cerca aggiornamenti automaticamente"
 
-#: crates/atlas-gtk/src/settings.rs:244
-msgid "Updates are only looked for; installing them always waits for you"
-msgstr "Vengono solo cercati; l'installazione attende sempre la tua conferma"
+#: crates/atlas-gtk/src/settings.rs:266
+msgid "At startup and in the background"
+msgstr "All’avvio e in background"
 
-#: crates/atlas-gtk/src/settings.rs:253
+#: crates/atlas-gtk/src/settings.rs:276
+msgid "Install Updates Automatically"
+msgstr "Installa aggiornamenti automaticamente"
+
+#: crates/atlas-gtk/src/settings.rs:277
+msgid "Quietly in the background, for everyone who uses this computer; you are told when it is done"
+msgstr "Silenziosamente in background, per tutti gli utenti di questo computer; al termine riceverà un avviso"
+
+#: crates/atlas-gtk/src/settings.rs:288
 msgid "Allow Notifications"
 msgstr "Consenti notifiche"
 
-#: crates/atlas-gtk/src/settings.rs:265
+#: crates/atlas-gtk/src/settings.rs:300
 msgid "Reset to Defaults"
 msgstr "Ripristina valori predefiniti"
 

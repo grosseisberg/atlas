@@ -472,17 +472,17 @@ msgstr "« {0} » n’est pas un numéro de la liste"
 msgid "↑ has an update: atlas update"
 msgstr "↑ a une mise à jour : atlas update"
 
-#: crates/atlas-core/src/config.rs:423
+#: crates/atlas-core/src/config.rs:424
 #: crates/atlas-core/src/discover/mod.rs:66
 #: crates/atlas-core/src/text.rs:406
 msgid "System"
 msgstr "Système"
 
-#: crates/atlas-core/src/config.rs:424
+#: crates/atlas-core/src/config.rs:425
 msgid "Light"
 msgstr "Clair"
 
-#: crates/atlas-core/src/config.rs:425
+#: crates/atlas-core/src/config.rs:426
 msgid "Dark"
 msgstr "Sombre"
 
@@ -1216,7 +1216,7 @@ msgstr "Supprimer les environnements d’exécution inutilisés ?"
 #: crates/atlas-gtk/src/detail.rs:1055
 #: crates/atlas-gtk/src/installed.rs:272
 #: crates/atlas-gtk/src/package_file.rs:131
-#: crates/atlas-gtk/src/settings.rs:92
+#: crates/atlas-gtk/src/settings.rs:99
 #: crates/atlas-gtk/src/updates.rs:290
 msgid "Cancel"
 msgstr "Annuler"
@@ -1297,7 +1297,7 @@ msgid "Installed"
 msgstr "Installées"
 
 #: crates/atlas-gtk/src/app.rs:1814
-#: crates/atlas-gtk/src/settings.rs:128
+#: crates/atlas-gtk/src/settings.rs:150
 msgid "Preferences"
 msgstr "Préférences"
 
@@ -1552,11 +1552,21 @@ msgstr "Impossible de lister les AppImages"
 msgid "{0} is not a usable AppImage"
 msgstr "{0} n’est pas une AppImage utilisable"
 
-#: crates/atlas-gtk/src/background.rs:108
+#: crates/atlas-gtk/src/background.rs:120
 msgid "{n} update available"
 msgid_plural "{n} updates available"
 msgstr[0] "{n} mise à jour disponible"
 msgstr[1] "{n} mises à jour disponibles"
+
+#: crates/atlas-gtk/src/background.rs:283
+msgid "{n} update installed"
+msgid_plural "{n} updates installed"
+msgstr[0] "{n} mise à jour installée"
+msgstr[1] "{n} mises à jour installées"
+
+#: crates/atlas-gtk/src/background.rs:285
+msgid "Restart the computer to finish."
+msgstr "Redémarrez l’ordinateur pour terminer."
 
 #: crates/atlas-gtk/src/detail.rs:206
 msgid "Starts once the installed apps are checked"
@@ -1807,85 +1817,93 @@ msgid_plural "{n} Updates Available"
 msgstr[0] "{n} mise à jour disponible"
 msgstr[1] "{n} mises à jour disponibles"
 
-#: crates/atlas-gtk/src/settings.rs:89
+#: crates/atlas-gtk/src/settings.rs:96
 msgid "Reset Settings?"
 msgstr "Réinitialiser les paramètres ?"
 
-#: crates/atlas-gtk/src/settings.rs:90
+#: crates/atlas-gtk/src/settings.rs:97
 msgid "All settings return to their default values."
 msgstr "Tous les paramètres retrouveront leur valeur par défaut."
 
-#: crates/atlas-gtk/src/settings.rs:92
+#: crates/atlas-gtk/src/settings.rs:99
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: crates/atlas-gtk/src/settings.rs:133
+#: crates/atlas-gtk/src/settings.rs:155
 msgid "Appearance"
 msgstr "Apparence"
 
-#: crates/atlas-gtk/src/settings.rs:136
+#: crates/atlas-gtk/src/settings.rs:158
 msgid "Language"
 msgstr "Langue"
 
-#: crates/atlas-gtk/src/settings.rs:137
+#: crates/atlas-gtk/src/settings.rs:159
 msgid "Changes take effect when you restart Atlas"
 msgstr "Les modifications prendront effet au redémarrage d’Atlas"
 
-#: crates/atlas-gtk/src/settings.rs:149
+#: crates/atlas-gtk/src/settings.rs:171
 msgid "Theme"
 msgstr "Thème"
 
-#: crates/atlas-gtk/src/settings.rs:150
+#: crates/atlas-gtk/src/settings.rs:172
 msgid "System follows the desktop's light or dark style"
 msgstr "« Système » reprend le style clair ou sombre du bureau"
 
-#: crates/atlas-gtk/src/settings.rs:164
+#: crates/atlas-gtk/src/settings.rs:186
 msgid "Packages"
 msgstr "Paquets"
 
-#: crates/atlas-gtk/src/settings.rs:165
+#: crates/atlas-gtk/src/settings.rs:187
 msgid "Which packages the store shows"
 msgstr "Paquets affichés dans la logithèque"
 
-#: crates/atlas-gtk/src/settings.rs:172
+#: crates/atlas-gtk/src/settings.rs:194
 msgid "Needs Flatpak, which is not installed"
 msgstr "Nécessite Flatpak, qui n’est pas installé"
 
-#: crates/atlas-gtk/src/settings.rs:188
+#: crates/atlas-gtk/src/settings.rs:210
 msgid "Needs snapd, which is not installed"
 msgstr "Nécessite snapd, qui n’est pas installé"
 
-#: crates/atlas-gtk/src/settings.rs:212
+#: crates/atlas-gtk/src/settings.rs:234
 msgid "Preferred Format"
 msgstr "Format préféré"
 
-#: crates/atlas-gtk/src/settings.rs:213
+#: crates/atlas-gtk/src/settings.rs:235
 msgid "Ranked higher, and selected first unless another format is installed"
 msgstr "Prioritaire et présélectionné, sauf si un autre format est installé"
 
-#: crates/atlas-gtk/src/settings.rs:230
+#: crates/atlas-gtk/src/settings.rs:252
 msgid "Only Verified Publishers"
 msgstr "Éditeurs vérifiés uniquement"
 
-#: crates/atlas-gtk/src/settings.rs:231
+#: crates/atlas-gtk/src/settings.rs:253
 msgid ""
 "Hide apps whose publisher is not verified by Flathub or the Snap Store, or that do not come from "
 "your distribution; installed apps stay visible"
 msgstr "Masquer les applications dont l’éditeur n’est pas vérifié par Flathub ou le Snap Store, ou qui ne proviennent pas de votre distribution. Les applications installées restent visibles."
 
-#: crates/atlas-gtk/src/settings.rs:243
+#: crates/atlas-gtk/src/settings.rs:265
 msgid "Check for Updates Automatically"
 msgstr "Rechercher automatiquement les mises à jour"
 
-#: crates/atlas-gtk/src/settings.rs:244
-msgid "Updates are only looked for; installing them always waits for you"
-msgstr "Elles sont seulement recherchées ; leur installation attend toujours votre accord"
+#: crates/atlas-gtk/src/settings.rs:266
+msgid "At startup and in the background"
+msgstr "Au démarrage et en arrière-plan"
 
-#: crates/atlas-gtk/src/settings.rs:253
+#: crates/atlas-gtk/src/settings.rs:276
+msgid "Install Updates Automatically"
+msgstr "Installer automatiquement les mises à jour"
+
+#: crates/atlas-gtk/src/settings.rs:277
+msgid "Quietly in the background, for everyone who uses this computer; you are told when it is done"
+msgstr "Discrètement en arrière-plan, pour tous les utilisateurs de cet ordinateur ; vous êtes averti à la fin"
+
+#: crates/atlas-gtk/src/settings.rs:288
 msgid "Allow Notifications"
 msgstr "Autoriser les notifications"
 
-#: crates/atlas-gtk/src/settings.rs:265
+#: crates/atlas-gtk/src/settings.rs:300
 msgid "Reset to Defaults"
 msgstr "Rétablir les paramètres par défaut"
 

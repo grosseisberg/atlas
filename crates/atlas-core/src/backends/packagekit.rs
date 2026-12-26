@@ -6,6 +6,7 @@
 //! Enum values follow PackageKit's `pk-enum.h`.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use futures_util::StreamExt;
@@ -45,6 +46,14 @@ const INFO_REMOVE: u32 = 28;
 const ERROR_PACKAGE_NOT_FOUND: u32 = 8;
 /// `PkErrorEnum::NotAuthorized`.
 const ERROR_NOT_AUTHORIZED: u32 = 48;
+
+/// Set in the maintenance service, whose transactions give way to the user's.
+static BACKGROUND: AtomicBool = AtomicBool::new(false);
+
+/// Marks every later transaction of this process as background work.
+pub(crate) fn run_in_background() {
+    BACKGROUND.store(true, Ordering::Relaxed);
+}
 
 /// A package reported by a transaction.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -237,6 +246,28 @@ impl PackageKit {
         self.run("RemovePackages", &args, None).await.map(drop)
     }
 
+    /// Removes the installed packages `names`, or nothing if that would take
+    /// any other package with it.
+    pub(super) async fn remove_exactly(&self, names: &[String]) -> Result<()> {
+        let installed = self
+            .run("Resolve", &(FILTER_INSTALLED, names), None)
+            .await?;
+        let ids: Vec<&str> = installed.iter().map(|p| p.id.as_str()).collect();
+        if ids.is_empty() {
+            return Ok(());
+        }
+        let args = |flags: u64| (flags, ids.clone(), true, false);
+        let planned = self
+            .run("RemovePackages", &args(FLAG_SIMULATE), None)
+            .await?;
+        if removes_others(&planned, &ids) {
+            return Err(self.error("Other packages still need the old ones"));
+        }
+        self.run("RemovePackages", &args(FLAG_ONLY_TRUSTED), None)
+            .await
+            .map(drop)
+    }
+
     /// Names of the other packages removing `package_id` would remove.
     pub async fn removal_impact(&self, package_id: &str) -> Result<Vec<String>> {
         let args = (FLAG_SIMULATE, vec![package_id], true, false);
@@ -313,6 +344,7 @@ impl PackageKit {
         let locale = std::env::var("LANG").unwrap_or_else(|_| "C".into());
         let hints = vec![
             format!("interactive={}", self.interactive),
+            format!("background={}", BACKGROUND.load(Ordering::Relaxed)),
             format!("locale={locale}"),
         ];
         transaction

@@ -440,3 +440,25 @@ fn list_files_are_read_part_by_part() {
     }
     for_each_paragraph(&dir.path().join("missing"), |_| panic!("no file"));
 }
+
+#[test]
+fn only_versioned_kernels_are_cleaned_up() {
+    let simulation = "\
+Reading package lists...
+The following packages will be REMOVED:
+  grim linux-image-7.0.0-42-generic
+Remv grim [1.4.0]
+Remv linux-headers-7.0.0-42 [7.0.0-42.42]
+Remv linux-image-6.12.9+deb13-amd64 [6.12.9-1]
+Remv linux-image-7.0.0-42-generic [7.0.0-42.42] [linux-base:amd64 ]
+Remv linux-firmware-extra [1.0]
+";
+    assert_eq!(
+        old_kernels(simulation),
+        [
+            "linux-headers-7.0.0-42",
+            "linux-image-6.12.9+deb13-amd64",
+            "linux-image-7.0.0-42-generic"
+        ]
+    );
+}

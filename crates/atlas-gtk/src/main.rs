@@ -92,6 +92,13 @@ fn main() {
         }
         return;
     }
+    if std::env::var_os("ATLAS_MAINTENANCE").is_some() {
+        if let Err(e) = background::maintain() {
+            eprintln!("atlas: maintenance: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     if atlas_cli::wants(&args) {
         std::process::exit(command_line(&args).into());

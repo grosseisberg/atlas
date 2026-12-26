@@ -43,11 +43,17 @@ to the app menu."""
 section = "admin"
 priority = "optional"
 depends = "$auto"
-recommends = "flatpak, packagekit, snapd"
+recommends = "flatpak, packagekit, pkexec, snapd"
 maintainer-scripts = "data/maintainer"
 assets = [
     ["data/atlas-update-check.timer", "usr/lib/systemd/user/", "644"],
     ["data/atlas-update-check.service", "usr/lib/systemd/user/", "644"],
+    ["data/atlas-auto-update.path", "usr/lib/systemd/user/", "644"],
+    ["data/system/atlas-maintenance.timer", "usr/lib/systemd/system/", "644"],
+    ["data/system/atlas-maintenance.service", "usr/lib/systemd/system/", "644"],
+    ["data/system/automatic-updates", "usr/libexec/atlas-store/", "755"],
+    ["data/system/io.github.grosseisberg.Atlas.policy", "usr/share/polkit-1/actions/", "644"],
+    ["data/system/99_atlas-store.gschema.override", "usr/share/glib-2.0/schemas/", "644"],
     ["data/io.github.grosseisberg.Atlas.service", "usr/share/dbus-1/services/", "644"],
     ["target/release/atlas", "usr/bin/", "755"],
     ["target/release/third-party-licenses.txt", "usr/share/doc/atlas/", "644"],
@@ -80,6 +86,12 @@ pre_uninstall_script = "data/maintainer/prerm"
 assets = [
     { source = "data/atlas-update-check.timer", dest = "/usr/lib/systemd/user/", mode = "644" },
     { source = "data/atlas-update-check.service", dest = "/usr/lib/systemd/user/", mode = "644" },
+    { source = "data/atlas-auto-update.path", dest = "/usr/lib/systemd/user/", mode = "644" },
+    { source = "data/system/atlas-maintenance.timer", dest = "/usr/lib/systemd/system/", mode = "644" },
+    { source = "data/system/atlas-maintenance.service", dest = "/usr/lib/systemd/system/", mode = "644" },
+    { source = "data/system/automatic-updates", dest = "/usr/libexec/atlas-store/", mode = "755" },
+    { source = "data/system/io.github.grosseisberg.Atlas.policy", dest = "/usr/share/polkit-1/actions/", mode = "644" },
+    { source = "data/system/99_atlas-store.gschema.override", dest = "/usr/share/glib-2.0/schemas/", mode = "644" },
     { source = "data/io.github.grosseisberg.Atlas.service", dest = "/usr/share/dbus-1/services/", mode = "644" },
     { source = "target/release/atlas", dest = "/usr/bin/", mode = "755" },
     { source = "target/release/third-party-licenses.txt", dest = "/usr/share/doc/atlas/", mode = "644" },
@@ -107,3 +119,4 @@ rpm = "*"
 [package.metadata.generate-rpm.recommends]
 flatpak = "*"
 PackageKit = "*"
+polkit = "*"
