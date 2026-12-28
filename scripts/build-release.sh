@@ -37,5 +37,9 @@ scripts/third-party-licenses.py target/release/third-party-licenses.txt
 
 case "$kind" in
     deb) cargo deb --no-build -p atlas-gtk ;;
-    rpm) cargo generate-rpm -p crates/atlas-gtk ;;
+    # The file is named like the Debian one; the package stays `atlas-store`.
+    rpm)
+        cargo generate-rpm -p crates/atlas-gtk \
+            -o "target/generate-rpm/atlas_$(cat VERSION)-1_$(uname -m).rpm"
+        ;;
 esac

@@ -32,7 +32,7 @@ jobs:
           scripts/build-release.sh deb
           scripts/build-release.sh rpm
           mkdir dist
-          cp target/debian/atlas_*.deb target/generate-rpm/atlas-store-*.rpm dist/
+          cp target/debian/atlas_*.deb target/generate-rpm/atlas_*.rpm dist/
       - uses: actions/upload-artifact@v4
         with:
           name: packages

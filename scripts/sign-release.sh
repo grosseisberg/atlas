@@ -15,7 +15,7 @@ manifest=atlas-release.json
 separator=
 {
     printf '{\n  "version": "%s",\n  "packages": [' "$version"
-    for file in "atlas_$version"-*_amd64.deb "atlas-store-$version"-*.x86_64.rpm; do
+    for file in "atlas_$version"-*_amd64.deb "atlas_$version"-*_x86_64.rpm; do
         if [ ! -f "$file" ]; then
             echo "error: $file is missing" >&2
             exit 1

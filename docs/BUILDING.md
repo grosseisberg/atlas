@@ -27,7 +27,7 @@ Needs libadwaita 1.5 or newer (tested on Fedora 45). The package is called
 ```sh
 cargo install cargo-generate-rpm
 scripts/build-release.sh rpm
-sudo dnf install ./target/generate-rpm/atlas-store-*.rpm
+sudo dnf install ./target/generate-rpm/atlas_*_x86_64.rpm
 ```
 
 ## Releasing
