@@ -131,6 +131,8 @@ struct Entry {
     formats: Vec<PackageFormat>,
     /// Every shown package is bare: only the name fields are searched.
     name_only: bool,
+    /// Every package is hidden: only its full name finds the app.
+    full_name_only: bool,
 }
 
 /// Working memory while building an index.
@@ -176,6 +178,14 @@ impl SearchIndex {
         index
     }
 
+    /// Adds an app found later (`Backend::find`). Its number is the next one,
+    /// as if it had been last in the `apps` of [`SearchIndex::build`].
+    pub fn push(&mut self, app: &App, formats: &FormatsConfig, search: &SearchConfig) {
+        let ranking = without_absent_native(std::slice::from_ref(app), formats);
+        let entry = self.entry(app, &ranking, search, &mut Seen::default());
+        self.entries.push(entry);
+    }
+
     /// Number of indexed apps (including ones hidden by disabled formats).
     pub fn len(&self) -> usize {
         self.entries.len()
@@ -210,6 +220,9 @@ impl SearchIndex {
             .filter(|(_, entry)| match query.format {
                 Some(format) => entry.formats.contains(&format),
                 None => !entry.formats.is_empty(),
+            })
+            .filter(|(_, entry)| {
+                !entry.full_name_only || entry.compact_names.contains(&compact_query)
             })
             .filter_map(|(i, entry)| {
                 let (relevance, bonus) = text_score(entry, &matches, &compact_query)?;
@@ -375,6 +388,7 @@ impl SearchIndex {
             popularity_boost: popularity_boost(app, formats, search),
             formats: shown_formats,
             name_only,
+            full_name_only: app.packages.iter().all(|p| p.hidden),
         }
     }
 
@@ -918,6 +932,26 @@ mod tests {
         apps[0].packages.push(flatpak);
         let index = SearchIndex::build(&apps, &FormatsConfig::default(), &config);
         assert_eq!(index.search("signal", 10).len(), 3);
+    }
+
+    #[test]
+    fn hidden_packages_need_their_full_name() {
+        let formats = FormatsConfig::default();
+        let config = SearchConfig::default();
+        let mut apps = vec![app(Flatpak, "Fuse", "Emulator")];
+        let mut index = SearchIndex::build(&apps, &formats, &config);
+        let mut library = Package::new(PackageFormat::Rpm, "fuse-libs", "fuse-libs");
+        library.bare = true;
+        library.hidden = true;
+        apps.push(App::from_package(library));
+        index.push(&apps[1], &formats, &config);
+        assert_eq!(names(&apps, &index.search("fuse-libs", 10)), ["fuse-libs"]);
+        assert_eq!(
+            names(&apps, &index.search("rpm:fuse-libs", 10)),
+            ["fuse-libs"]
+        );
+        assert_eq!(names(&apps, &index.search("fuse", 10)), ["Fuse"]);
+        assert_eq!(names(&apps, &index.search("fuse-lib", 10)).len(), 0);
     }
 
     /// Synthetic benchmark over 10 000 apps. Run with

@@ -15,6 +15,7 @@ use crate::cache::{CatalogCache, Snapshot};
 use crate::config::FormatsConfig;
 use crate::error::AtlasError;
 use crate::model::{App, InstallState, Package, PackageFormat};
+use crate::search::Query;
 use crate::timing;
 
 /// Merge key for a name: lowercase ASCII letters and digits only
@@ -465,6 +466,20 @@ pub fn installed<'a>(apps: &'a [App], formats: &FormatsConfig) -> Vec<(usize, &'
     list
 }
 
+/// `query` as the name of a package of the distribution (`format`) that `apps`
+/// does not list, so `Backend::find` may know it.
+pub fn unlisted_name<'a>(apps: &[App], query: Query<'a>, format: PackageFormat) -> Option<&'a str> {
+    let name = query.text;
+    let plausible = name.len() > 1 && !name.contains(char::is_whitespace);
+    let wanted = plausible && query.format.is_none_or(|f| f == format);
+    let listed = || {
+        apps.iter()
+            .flat_map(|a| &a.packages)
+            .any(|p| p.format == format && p.id == name && !p.hidden)
+    };
+    (wanted && !listed()).then_some(name)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -476,6 +491,24 @@ mod tests {
     use PackageFormat::{Flatpak, Snap};
 
     const DEFAULT: [PackageFormat; 4] = PackageFormat::ALL;
+
+    #[test]
+    fn unlisted_names() {
+        let mut library = pkg(PackageFormat::Rpm, "fuse-libs", "fuse-libs");
+        library.hidden = true;
+        let apps = [
+            App::from_package(pkg(PackageFormat::Rpm, "gimp", "GIMP")),
+            App::from_package(pkg(Flatpak, "vlc", "VLC")),
+            App::from_package(library),
+        ];
+        let name = |q| unlisted_name(&apps, Query::parse(q), PackageFormat::Rpm);
+        assert_eq!(name("gimp"), None);
+        assert_eq!(name("vlc"), Some("vlc"));
+        assert_eq!(name("rpm:fuse3-libs"), Some("fuse3-libs"));
+        assert_eq!(name("fuse-libs"), Some("fuse-libs"), "looked at again");
+        assert_eq!(name("snap:fuse3-libs"), None);
+        assert_eq!(name("photo editor"), None);
+    }
 
     fn pkg(format: PackageFormat, id: &str, name: &str) -> Package {
         Package::new(format, id, name)

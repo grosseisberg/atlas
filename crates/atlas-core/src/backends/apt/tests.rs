@@ -462,3 +462,28 @@ Remv linux-firmware-extra [1.0]
         ]
     );
 }
+
+#[test]
+fn full_names_find_hidden_packages() {
+    let (dir, backend) = fixture();
+    let packages = "\
+Package: libfuse2t64
+Architecture: amd64
+Version: 2.9.9-8
+Section: libs
+Description: Filesystem in Userspace (library)
+";
+    let list = "lists/archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-amd64_Packages";
+    std::fs::write(dir.path().join(list), packages).unwrap();
+    std::fs::write(dir.path().join("status"), "").unwrap();
+    let catalog = backend.load_catalog().unwrap();
+    assert!(!catalog.iter().any(|p| p.id == "libfuse2t64"));
+    let found = backend.find_package("libfuse2t64").unwrap().unwrap();
+    assert!(found.hidden && found.verified && !found.state.is_installed());
+    assert!(backend.find_package("libfuse2").unwrap().is_none());
+
+    let status = packages.replace("Section", "Status: install ok installed\nSection");
+    std::fs::write(dir.path().join("status"), status).unwrap();
+    let found = backend.find_package("libfuse2t64").unwrap().unwrap();
+    assert!(found.state.is_installed());
+}

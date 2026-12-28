@@ -79,10 +79,17 @@ pub async fn removal_impact(format: PackageFormat, id: &str) -> Result<Vec<Strin
     }
 }
 
+/// Icon of command line tools without metadata of their own. Bundled: icon
+/// themes draw `utilities-terminal` differently, or only as a symbolic icon
+/// (Adwaita).
+pub const TERMINAL_ICON: &str = "io.github.grosseisberg.Atlas.terminal";
+
 /// An update applied by this process needs a restart.
 static RESTART: AtomicBool = AtomicBool::new(false);
 
-fn request_restart() {
+/// Remembers that the computer has to restart. Atlas also calls this when it
+/// reopened itself after an update and the process before it knew.
+pub fn request_restart() {
     RESTART.store(true, Ordering::Relaxed);
 }
 
@@ -172,6 +179,13 @@ pub trait Backend: Send + Sync {
     /// itself (Flatpak) and the metadata only freshens descriptions.
     fn refresh_finds_updates(&self) -> bool {
         true
+    }
+
+    /// The package with exactly this name, with its installed state, also one
+    /// [`Backend::catalog`] leaves out such as a library. Formats whose
+    /// catalog is complete find nothing here.
+    async fn find(&self, _name: &str) -> Result<Option<Package>> {
+        Ok(None)
     }
 
     /// Desktop entry that starts the installed package `id`; `None` when it

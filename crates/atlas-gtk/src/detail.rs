@@ -16,6 +16,9 @@ use crate::gallery::Gallery;
 use crate::icon;
 use crate::present::{self, DetailData};
 
+/// Mark of verified publishers. Bundled: Adwaita has no `emblem-ok-symbolic`.
+const VERIFIED_ICON: &str = "io.github.grosseisberg.Atlas.verified-symbolic";
+
 /// Tag of the page in the navigation view.
 pub const TAG: &str = "detail";
 /// Displayed icon size in logical pixels.
@@ -689,7 +692,7 @@ impl Component for DetailPage {
                                             set_label: model.developer(),
                                         },
                                         gtk::Image {
-                                            set_icon_name: Some("emblem-ok-symbolic"),
+                                            set_icon_name: Some(VERIFIED_ICON),
                                             set_tooltip_text: Some(gettext("Verified publisher")),
                                             add_css_class: "accent",
                                             #[watch]

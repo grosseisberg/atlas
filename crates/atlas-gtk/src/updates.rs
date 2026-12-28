@@ -333,7 +333,7 @@ impl Component for UpdatesPage {
                 #[watch]
                 set_title: if model.checking {gettext("Checking for updates…")} else if !model.failures.is_empty() {gettext("Update Check Incomplete")} else if model.restart {gettext("Restart Required")} else {gettext("Everything Is Up to Date")},
                 #[watch]
-                set_description: Some(&if model.failures.is_empty() && !model.restart {present::up_to_date_description(model.checking).to_owned()} else {model.notice()}),
+                set_description: Some(model.notice()).filter(|text| !text.is_empty()).as_deref(),
                 #[wrap(Some)]
                 set_child = &gtk::Button {
                     #[watch]

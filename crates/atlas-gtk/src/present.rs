@@ -461,15 +461,6 @@ pub fn apps_heading(count: usize) -> String {
     }
 }
 
-/// Description of the "everything is up to date" page.
-pub fn up_to_date_description(checking: bool) -> &'static str {
-    if checking {
-        gettext("Checking for updates…")
-    } else {
-        gettext("Apps, system components and your AppImages")
-    }
-}
-
 /// Heading above the lists of the updates tab.
 pub fn updates_heading(count: usize) -> String {
     count_text(

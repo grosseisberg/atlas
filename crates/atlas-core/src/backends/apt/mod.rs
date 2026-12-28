@@ -27,7 +27,7 @@ use crate::backends::packagekit::{
     self, FILTER_ARCH, FILTER_INSTALLED, FILTER_NEWEST, FILTER_NOT_INSTALLED, PackageKit,
     Transactions,
 };
-use crate::backends::{Backend, ProgressTx, critical, package_file, system_updates};
+use crate::backends::{Backend, ProgressTx, TERMINAL_ICON, critical, package_file, system_updates};
 use crate::error::{AtlasError, Result};
 use crate::model::{Icon, InstallState, Package, PackageFormat};
 use crate::self_update;
@@ -37,9 +37,6 @@ use dep11::Component;
 
 /// Repository origins of the official archives.
 const OFFICIAL_ORIGINS: [&str; 4] = ["Ubuntu", "Debian", "UbuntuESM", "UbuntuESMApps"];
-
-/// Icon of command line tools without AppStream metadata.
-pub const TERMINAL_ICON: &str = "utilities-terminal";
 
 /// Backend for Debian packages.
 #[derive(Debug, Clone)]
@@ -107,6 +104,37 @@ impl AptBackend {
 
     /// Reads the catalog. Blocking.
     pub fn load_catalog(&self) -> Result<Vec<Package>> {
+        self.read_catalog(None)
+    }
+
+    /// Finds the package `name` in the lists, whatever kind of package it is,
+    /// with its installed state. Blocking.
+    fn find_package(&self, name: &str) -> Result<Option<Package>> {
+        let Some(mut package) = self.read_catalog(Some(name))?.pop() else {
+            return Ok(None);
+        };
+        let text = std::fs::read_to_string(&self.dpkg_status)
+            .map_err(|e| AtlasError::io(&self.dpkg_status, e))?;
+        let records = paragraphs(&text);
+        let version = records
+            .iter()
+            .filter(is_installed)
+            .find(|p| {
+                p.get("Package") == Some(name)
+                    && p.get("Architecture")
+                        .is_some_and(|a| a == self.arch || a == "all")
+            })
+            .and_then(|p| p.get("Version"));
+        if let Some(version) = version {
+            package.state = InstallState::Installed {
+                version: Some(version.to_owned()),
+            };
+        }
+        Ok(Some(package))
+    }
+
+    /// The programs in the lists, or only the package `only`.
+    fn read_catalog(&self, only: Option<&str>) -> Result<Vec<Package>> {
         let files = list_files(&self.lists_dir)?;
         let releases: HashMap<String, Release> = files
             .iter()
@@ -136,8 +164,12 @@ impl AptBackend {
             }
             let release = release_for(name, &releases).unwrap_or_default();
             for_each_paragraph(path, |paragraph| {
-                let Some(candidate) = Candidate::from_paragraph(paragraph, &release, &self.arch)
-                else {
+                let candidate = match only {
+                    Some(name) if paragraph.get("Package") != Some(name) => None,
+                    Some(_) => Candidate::of_any_kind(paragraph, &release, &self.arch),
+                    None => Candidate::from_paragraph(paragraph, &release, &self.arch),
+                };
+                let Some(candidate) = candidate else {
                     return;
                 };
                 match candidates.get(&candidate.name) {
@@ -149,6 +181,9 @@ impl AptBackend {
             });
         }
 
+        if candidates.is_empty() {
+            return Ok(Vec::new());
+        }
         let wanted: HashSet<&str> = candidates
             .values()
             .filter(|c| c.description.is_none())
@@ -278,6 +313,16 @@ impl Backend for AptBackend {
         tokio::task::spawn_blocking(move || this.load_catalog())
             .await
             .map_err(|e| AtlasError::Metadata(format!("APT catalog task failed: {e}")))?
+    }
+
+    async fn find(&self, name: &str) -> Result<Option<Package>> {
+        if validate_name(name).is_err() {
+            return Ok(None);
+        }
+        let (this, name) = (self.clone(), name.to_owned());
+        tokio::task::spawn_blocking(move || this.find_package(&name))
+            .await
+            .map_err(|e| AtlasError::Metadata(format!("APT package task failed: {e}")))?
     }
 
     async fn installed_local(&self) -> Result<Vec<Package>> {
@@ -487,11 +532,18 @@ struct Candidate {
     homepage: Option<String>,
     size: Option<u64>,
     system: bool,
+    /// Not a program, see [`filter`].
+    hidden: bool,
     release: Release,
 }
 
 impl Candidate {
+    /// The package described by `p` if it is a program.
     fn from_paragraph(p: &Paragraph<'_>, release: &Release, arch: &str) -> Option<Self> {
+        Self::of_any_kind(p, release, arch).filter(|c| !c.hidden)
+    }
+
+    fn of_any_kind(p: &Paragraph<'_>, release: &Release, arch: &str) -> Option<Self> {
         let name = p.get("Package")?;
         let package_arch = p.get("Architecture").unwrap_or("all");
         if package_arch != arch && package_arch != "all" {
@@ -503,9 +555,7 @@ impl Candidate {
             .unwrap_or_default()
             .trim()
             .to_owned();
-        if !filter::is_app(name, p.get("Section").unwrap_or_default(), &summary) {
-            return None;
-        }
+        let hidden = !filter::is_app(name, p.get("Section").unwrap_or_default(), &summary);
         let long = description
             .filter(|d| d.contains('\n'))
             .map(long_description)
@@ -519,6 +569,7 @@ impl Candidate {
             homepage: p.get("Homepage").map(str::to_owned),
             size: p.get("Size").and_then(|s| s.parse().ok()),
             system: is_system(p) || critical::is_critical(name),
+            hidden,
             release: release.clone(),
         })
     }
@@ -546,7 +597,10 @@ impl Candidate {
         package.icon = Some(Icon::Themed(TERMINAL_ICON.to_owned()));
         match component {
             Some(c) => apply_component(&mut package, c),
-            None => package.bare = true,
+            None => {
+                package.bare = true;
+                package.hidden = self.hidden;
+            }
         }
         package
     }
@@ -605,10 +659,6 @@ pub fn parse_status(text: &str, arch: &str, auto: &HashSet<String>) -> Vec<Packa
 }
 
 fn installed_apps(records: &[Paragraph<'_>], arch: &str, auto: &HashSet<String>) -> Vec<Package> {
-    let is_installed = |p: &&Paragraph<'_>| {
-        p.get("Status")
-            .is_some_and(|s| s.split_whitespace().last() == Some("installed"))
-    };
     let names: HashSet<&str> = records
         .iter()
         .filter(is_installed)
@@ -636,6 +686,12 @@ fn installed_apps(records: &[Paragraph<'_>], arch: &str, auto: &HashSet<String>)
         .collect();
     packages.sort_by(|a, b| a.id.cmp(&b.id));
     packages
+}
+
+/// Whether a `dpkg/status` paragraph is of an installed package.
+fn is_installed(p: &&Paragraph<'_>) -> bool {
+    p.get("Status")
+        .is_some_and(|s| s.split_whitespace().last() == Some("installed"))
 }
 
 /// Files in a directory as name and path; a missing directory is empty.

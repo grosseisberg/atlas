@@ -2,7 +2,7 @@
 
 use atlas_core::backends::Backend;
 use atlas_core::discover::{Category, Discover};
-use atlas_core::i18n::{gettext, pgettext, tr};
+use atlas_core::i18n::{gettext, tr};
 use atlas_core::model::{App, InstallState, Package, PackageFormat};
 use atlas_core::permissions::{self, Permissions};
 use atlas_core::search::SearchIndex;
@@ -24,7 +24,7 @@ impl Cli {
         // A colon would be the format filter of the window's search field.
         let words = self.args.words.join(" ").replace(':', " ");
         let format = self.args.format();
-        let (loaded, _) = self.load().await?;
+        let loaded = self.load_with(std::slice::from_ref(&words)).await?;
         let index = SearchIndex::build(&loaded.apps, &self.config.formats, &self.config.search);
         let query = match format {
             Some(format) => format!("{}:{words}", format.as_str()),
@@ -82,7 +82,7 @@ impl Cli {
     pub async fn show(&self) -> Outcome {
         let word = &self.args.words[0];
         let appimages = self.appimages().await?;
-        let (loaded, _) = self.load().await?;
+        let loaded = self.load_with(&self.args.words).await?;
         let format = self.args.format();
         let store = match self.args.source {
             Some(Source::AppImage) => Found::Nothing,
@@ -177,7 +177,7 @@ impl Cli {
         };
         let publisher = shown.developer.as_ref().map(|d| {
             if shown.verified {
-                format!("{d} · {}", verified())
+                format!("{d} {VERIFIED}")
             } else {
                 d.clone()
             }
@@ -417,17 +417,15 @@ fn find_category(word: &str) -> Result<Category, Failure> {
         })
 }
 
-/// The word next to packages of verified publishers.
-fn verified() -> &'static str {
-    pgettext("publisher", "verified")
-}
+/// Mark next to the formats and names of verified publishers.
+const VERIFIED: &str = "✓";
 
 /// The format of `package`, and whether its publisher is verified. That is up
 /// to each format's store, so formats of one app can differ.
 pub fn format_label(package: &Package) -> String {
     let format = package.format.display_name();
     if package.verified {
-        format!("{format} {}", verified())
+        format!("{format} {VERIFIED}")
     } else {
         format.to_owned()
     }
@@ -446,7 +444,7 @@ mod tests {
         let mut package = Package::new(PackageFormat::Snap, "gimp", "GIMP");
         assert_eq!(format_label(&package), "Snap");
         package.verified = true;
-        assert_eq!(format_label(&package), "Snap verified");
+        assert_eq!(format_label(&package), "Snap ✓");
     }
 
     #[test]

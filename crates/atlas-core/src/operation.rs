@@ -151,7 +151,8 @@ pub fn set_state(
 /// package of that format takes its state from the list, or becomes not
 /// installed when the list lacks it. Corrects the state [`Operation::resulting_state`]
 /// guessed, e.g. dependencies an APT operation installed or removed too.
-/// Installed packages missing from `apps` are left for the next full load.
+/// Installed packages missing from `apps` are left for the next full load, and
+/// [`Package::hidden`] ones keep their state: the list never has them.
 /// Returns the indices of the apps that changed.
 pub fn sync_installed(
     apps: &mut [App],
@@ -166,7 +167,11 @@ pub fn sync_installed(
     let mut changed = Vec::new();
     for (index, app) in apps.iter_mut().enumerate() {
         let mut touched = false;
-        for package in app.packages.iter_mut().filter(|p| p.format == format) {
+        for package in app
+            .packages
+            .iter_mut()
+            .filter(|p| p.format == format && !p.hidden)
+        {
             let (state, manual) = fresh
                 .get(&package.id)
                 .map_or((InstallState::NotInstalled, false), |p| {
@@ -292,6 +297,16 @@ mod tests {
         assert!(!apps[1].packages[0].manual);
         assert_eq!(apps[2].packages[0].state, installed);
         assert_eq!(apps.len(), 3);
+    }
+
+    #[test]
+    fn hidden_packages_keep_their_state() {
+        let mut library = Package::new(PackageFormat::Rpm, "fuse-libs", "fuse-libs");
+        library.hidden = true;
+        library.state = InstallState::Installed { version: None };
+        let mut apps = [App::from_package(library)];
+        assert!(sync_installed(&mut apps, PackageFormat::Rpm, Vec::new()).is_empty());
+        assert!(apps[0].is_installed());
     }
 
     #[test]

@@ -27,16 +27,13 @@ use crate::backends::packagekit::{
     PkPackage, Transactions,
 };
 use crate::backends::{
-    Backend, Inventory, ProgressTx, critical, local, package_file, system_updates,
+    Backend, Inventory, ProgressTx, TERMINAL_ICON, critical, local, package_file, system_updates,
 };
 use crate::error::{AtlasError, Result};
 use crate::model::{Icon, InstallState, Package, PackageFormat};
 use crate::self_update;
 
 use query::Record;
-
-/// Icon of command line tools without AppStream metadata.
-const TERMINAL_ICON: &str = "utilities-terminal";
 
 /// `Vendor` of packages built by the distribution.
 const OFFICIAL_VENDORS: [&str; 1] = ["Fedora Project"];
@@ -174,8 +171,29 @@ impl RpmBackend {
         names
     }
 
+    /// The package `name` in PackageKit's answer for it, whatever kind of
+    /// package it is. Blocking.
+    fn describe(&self, name: &str, list: &[PkPackage], installed: &[Record]) -> Option<Package> {
+        let list: Vec<PkPackage> = list.iter().filter(|p| p.name() == name).cloned().collect();
+        let summary = &list.first()?.summary;
+        let mut package = self.join(&list, installed, true).pop()?;
+        package.hidden = package.bare && !filter::is_app(name, summary);
+        let record = installed.iter().find(|r| r.name == name && r.is_native());
+        if let Some(record) = record {
+            package.state = InstallState::Installed {
+                version: Some(record.version.clone()),
+            };
+        }
+        Some(package)
+    }
+
     /// Joins the AppStream apps with PackageKit's `list`. Blocking.
     fn build_catalog(&self, list: &[PkPackage], installed: &[Record]) -> Vec<Package> {
+        self.join(list, installed, false)
+    }
+
+    /// `all` keeps packages that are no programs.
+    fn join(&self, list: &[PkPackage], installed: &[Record], all: bool) -> Vec<Package> {
         let mut apps = self.appstream();
         let protected = self.protected();
         // PackageKit does not say which repository an installed package is from.
@@ -193,7 +211,7 @@ impl RpmBackend {
                 continue;
             }
             let component = apps.remove(name);
-            if component.is_none() && !filter::is_app(name, &item.summary) {
+            if !all && component.is_none() && !filter::is_app(name, &item.summary) {
                 continue;
             }
             let mut package = component.unwrap_or_else(|| bare(name, &item.summary));
@@ -371,6 +389,24 @@ impl Backend for RpmBackend {
             return Err(AtlasError::Metadata("no RPM package data".into()));
         }
         Ok(packages)
+    }
+
+    async fn find(&self, name: &str) -> Result<Option<Package>> {
+        if validate_name(name).is_err() {
+            return Ok(None);
+        }
+        let list = PackageKit::connect(PackageFormat::Rpm)
+            .await?
+            .resolve(name, FILTER_NEWEST | FILTER_ARCH)
+            .await?;
+        if list.is_empty() {
+            return Ok(None);
+        }
+        let installed = query::installed().await?;
+        let (this, name) = (self.clone(), name.to_owned());
+        tokio::task::spawn_blocking(move || this.describe(&name, &list, &installed))
+            .await
+            .map_err(|e| AtlasError::Metadata(format!("RPM package task failed: {e}")))
     }
 
     async fn installed_local(&self) -> Result<Vec<Package>> {

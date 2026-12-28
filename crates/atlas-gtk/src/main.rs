@@ -17,6 +17,7 @@ mod package_file;
 mod permissions;
 mod present;
 mod queue;
+mod reopen;
 mod result_row;
 #[cfg(feature = "dev-screenshot")]
 mod screenshot;
@@ -105,6 +106,7 @@ fn main() {
     }
     use relm4::gtk::{gio, prelude::*};
 
+    reopen::remember();
     let app = RelmApp::new(APP_ID).with_args(std::env::args().collect());
     let application = relm4::main_application();
     // Files passed on the command line or through "Open with" (AppImages).
@@ -130,6 +132,7 @@ fn main() {
     register_source_icons();
     relm4::gtk::Window::set_default_icon_name(APP_ID);
     app.run::<app::AppModel>(());
+    reopen::run_if_requested();
 }
 
 /// Runs a command without starting GTK (ADR-054).

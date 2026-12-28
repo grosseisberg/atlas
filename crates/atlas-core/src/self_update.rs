@@ -26,6 +26,8 @@ const RELEASES: &str = "https://github.com/grosseisberg/atlas/releases";
 const KEY: &str = include_str!("../data/release-key.pem");
 const MANIFEST: &str = "atlas-release.json";
 const SIGNATURE: &str = "atlas-release.json.sig";
+/// Longest time the update check waits for GitHub; the next one asks again.
+const REFRESH_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
 const MAX_MANIFEST: u64 = 64 * 1024;
 const MAX_PACKAGE: u64 = 200 * 1024 * 1024;
 
@@ -104,10 +106,16 @@ impl SelfUpdate {
     /// Asks for the newest release and keeps the answer.
     pub(crate) async fn refresh(&self) -> Result<()> {
         let latest = format!("{}/latest/download", self.releases);
-        let Some(manifest) = self.fetch(&format!("{latest}/{MANIFEST}")).await? else {
+        let (manifest, signature) = (
+            format!("{latest}/{MANIFEST}"),
+            format!("{latest}/{SIGNATURE}"),
+        );
+        let (manifest, signature) =
+            tokio::try_join!(self.fetch(&manifest), self.fetch(&signature))?;
+        let Some(manifest) = manifest else {
             return Ok(());
         };
-        let Some(signature) = self.fetch(&format!("{latest}/{SIGNATURE}")).await? else {
+        let Some(signature) = signature else {
             return Err(AtlasError::Metadata("the release is not signed".into()));
         };
         verified(&manifest, &signature, &self.key)?;
@@ -236,8 +244,10 @@ pub(crate) async fn refresh() {
     let Some(updater) = SelfUpdate::new() else {
         return;
     };
-    if let Err(e) = updater.refresh().await {
-        eprintln!("atlas: looking for a new Atlas version: {e}");
+    match tokio::time::timeout(REFRESH_TIMEOUT, updater.refresh()).await {
+        Ok(Ok(())) => {}
+        Ok(Err(e)) => eprintln!("atlas: looking for a new Atlas version: {e}"),
+        Err(_) => eprintln!("atlas: looking for a new Atlas version: no answer in time"),
     }
 }
 

@@ -40,7 +40,8 @@ impl Cli {
             });
         }
         if !names.is_empty() {
-            let (loaded, _) = self.load().await?;
+            let wanted: Vec<String> = names.iter().map(|n| (*n).to_owned()).collect();
+            let loaded = self.load_with(&wanted).await?;
             for name in names {
                 let format = self.args.format();
                 let app = match resolve::store_app(&loaded.apps, &self.config, name, format) {
@@ -170,7 +171,7 @@ impl Cli {
 
     pub async fn remove(&self) -> Outcome {
         let appimages = self.appimages().await?;
-        let (loaded, _) = self.load().await?;
+        let loaded = self.load_with(&self.args.words).await?;
         let all = store::create_backends(&self.config);
         let mut rows = Vec::new();
         let mut jobs: Vec<Job> = Vec::new();

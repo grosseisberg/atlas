@@ -50,6 +50,10 @@ const INSTALLED_TAB: &str = "installed";
 const UPDATES_TAB: &str = "updates";
 /// Results shown for one query.
 const MAX_RESULTS: usize = 100;
+/// Pause in typing before a package is looked for by its exact name.
+const LOOK_UP_DELAY: std::time::Duration = std::time::Duration::from_millis(400);
+/// Time to read that Atlas reopens itself.
+const REOPEN_DELAY: std::time::Duration = std::time::Duration::from_secs(2);
 /// Wait before freed memory goes back to the system, so it does not slow
 /// down showing the catalog.
 const RELEASE_DELAY: std::time::Duration = std::time::Duration::from_secs(2);
@@ -147,6 +151,12 @@ pub struct AppModel {
     adding_appimages: Vec<installed::Adding>,
     /// Files being added, last sent to the installed page.
     sent_adding: Vec<installed::Adding>,
+    /// Atlas itself was updated: reopen it once nothing runs or waits.
+    outdated: bool,
+    /// The reopening is announced and about to happen.
+    reopening: bool,
+    /// Counts the catalogs shown: `apps` was replaced, not only changed.
+    catalog: u64,
 }
 
 #[derive(Debug)]
@@ -296,6 +306,12 @@ pub enum Command {
     FlathubMissing(bool),
     /// Adding the Flathub remote finished.
     FlathubAdded(atlas_core::Result<()>),
+    /// The search text stayed the same for a moment.
+    QuerySettled(String),
+    /// The package a query names exactly was looked for.
+    Named(u64, Box<atlas_core::Result<Option<Package>>>),
+    /// Time to reopen Atlas after its own update.
+    Reopen,
     /// The desktop entry lookup of an installed package finished.
     Launcher(detail::Launcher),
     /// A package file was read for its confirmation dialog.
@@ -346,6 +362,62 @@ impl AppModel {
                 .view
                 .scroll_to(0, gtk::ListScrollFlags::NONE, None);
         }
+    }
+
+    /// Looks for the package the query names exactly once typing pauses: the
+    /// catalog leaves out libraries and similar packages.
+    fn look_up_query(&self, sender: &ComponentSender<Self>) {
+        if self.unlisted_name().is_none() {
+            return;
+        }
+        let query = self.query.clone();
+        sender.oneshot_command(async move {
+            tokio::time::sleep(LOOK_UP_DELAY).await;
+            Command::QuerySettled(query)
+        });
+    }
+
+    /// The query as a package name the catalog does not have, and the backend
+    /// that may know it.
+    fn unlisted_name(&self) -> Option<(String, Arc<dyn Backend>)> {
+        if self.index.is_none() || self.stale {
+            return None;
+        }
+        let format = atlas_core::backends::native_format()?;
+        if !self.config.formats.is_enabled(format) {
+            return None;
+        }
+        let query = Query::parse(&self.query);
+        let name = catalog::unlisted_name(&self.apps, query, format)?;
+        Some((name.to_owned(), self.backends.get(&format)?.clone()))
+    }
+
+    /// Adds a package found by its exact name to the catalog and the index.
+    fn add_named(&mut self, package: Package) {
+        let formats = &self.config.formats;
+        let Some(index) = &mut self.index else {
+            return;
+        };
+        let known = self
+            .apps
+            .iter()
+            .flat_map(|a| &a.packages)
+            .find(|p| p.format == package.format && p.id == package.id);
+        match known {
+            // An operation keeps the state itself.
+            Some(p) if self.running.is_some() || p.state == package.state => return,
+            Some(_) => {
+                let (format, id) = (package.format, package.id);
+                operation::set_state(&mut self.apps, format, &id, package.state);
+            }
+            None => {
+                let app = App::from_package(package);
+                index.push(&app, formats, &self.config.search);
+                self.apps.push(app);
+            }
+        }
+        self.refresh_results();
+        self.refresh_detail();
     }
 
     fn open(&mut self, position: u32) {
@@ -645,6 +717,30 @@ impl AppModel {
                 });
             }
         }
+    }
+
+    /// Whether Atlas was updated and nothing would be interrupted by
+    /// reopening it. A closed window stays closed.
+    fn may_reopen(&self, root: &adw::ApplicationWindow) -> bool {
+        self.outdated
+            && root.is_visible()
+            && !self.updating()
+            && !self.checking
+            && self.package_files.is_empty()
+            && self.adding_appimages.is_empty()
+    }
+
+    /// Announces the reopening after Atlas' own update, then does it.
+    fn reopen_when_idle(&mut self, root: &adw::ApplicationWindow, sender: &ComponentSender<Self>) {
+        if self.reopening || !self.may_reopen(root) {
+            return;
+        }
+        self.reopening = true;
+        self.toast(gettext("Atlas was updated and reopens now"));
+        sender.oneshot_command(async {
+            tokio::time::sleep(REOPEN_DELAY).await;
+            Command::Reopen
+        });
     }
 
     /// Applies the outcome of the running operation.
@@ -1381,6 +1477,7 @@ impl AppModel {
         self.index = None;
         self.set_stale(false);
         self.apps.clear();
+        self.catalog += 1;
         self.system_updates.clear();
         self.send_system_updates();
         self.refresh_results();
@@ -1455,6 +1552,7 @@ impl AppModel {
         stats: Option<Arc<FlathubStats>>,
     ) {
         let old = std::mem::replace(&mut self.apps, apps);
+        self.catalog += 1;
         self.index = Some(index);
         self.stats = stats;
         #[cfg(feature = "dev-screenshot")]
@@ -1806,6 +1904,9 @@ impl Component for AppModel {
             flathub_missing: false,
             adding_appimages: Vec::new(),
             sent_adding: Vec::new(),
+            outdated: false,
+            reopening: false,
+            catalog: 0,
         };
         let backends = store::create_backends(&config);
         model.backends = backends.iter().map(|b| (b.format(), b.clone())).collect();
@@ -1872,6 +1973,7 @@ impl Component for AppModel {
                 }
                 self.query = query;
                 self.refresh_results();
+                self.look_up_query(&sender);
             }
             Input::Open(position) => self.open(position),
             Input::AddFlathub => {
@@ -2119,6 +2221,7 @@ impl Component for AppModel {
                 }
                 self.set_stale(false);
                 self.show_catalog(apps, index, stats);
+                self.look_up_query(&sender);
                 self.check_unused(false, &sender);
                 if config.formats != self.config.formats || config.search != self.config.search {
                     // Settings changed while loading.
@@ -2136,6 +2239,11 @@ impl Component for AppModel {
             }
             Command::Indexed(generation, index) => {
                 if generation == self.generation {
+                    let mut index = index;
+                    // Found by name while the index was built.
+                    for app in self.apps.iter().skip(index.len()) {
+                        index.push(app, &self.config.formats, &self.config.search);
+                    }
                     self.index = Some(index);
                     self.refresh_results();
                     self.refresh_discover();
@@ -2159,8 +2267,32 @@ impl Component for AppModel {
                 }
                 self.detail.emit(detail::Input::Progress(progress));
             }
+            Command::QuerySettled(query) => {
+                if query == self.query
+                    && let Some((name, backend)) = self.unlisted_name()
+                {
+                    let catalog = self.catalog;
+                    sender.oneshot_command(async move {
+                        Command::Named(catalog, Box::new(backend.find(&name).await))
+                    });
+                }
+            }
+            Command::Named(catalog, result) => match *result {
+                Ok(Some(package)) if catalog == self.catalog => self.add_named(package),
+                Ok(_) => {}
+                Err(e) => eprintln!("atlas: looking for a package by name: {e}"),
+            },
+            Command::Reopen => {
+                self.reopening = false;
+                // Something may have started or the window closed meanwhile.
+                if self.may_reopen(root) {
+                    crate::reopen::request();
+                    relm4::main_application().quit();
+                }
+            }
             Command::Finished(result) => {
                 let ok = result.is_ok();
+                self.outdated |= ok && crate::reopen::replaced();
                 self.finish(result, &sender);
                 self.send_lists();
                 self.job_done(ok, &sender);
@@ -2289,6 +2421,7 @@ impl Component for AppModel {
         self.updates.emit(updates::Input::Checking(self.checking));
         self.send_adding();
         self.sync_queue(root);
+        self.reopen_when_idle(root, &sender);
         self.update_view(widgets, sender);
     }
 }

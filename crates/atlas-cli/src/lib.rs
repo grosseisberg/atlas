@@ -22,11 +22,12 @@ use atlas_core::AtlasError;
 use atlas_core::appimage::{AppImageManager, ManagedApp};
 use atlas_core::backends::Backend;
 use atlas_core::cache::CatalogCache;
-use atlas_core::catalog::Loaded;
+use atlas_core::catalog::{self, Loaded};
 use atlas_core::config::Config;
 use atlas_core::discover::flathub::FlathubStats;
 use atlas_core::i18n::{gettext, tr};
-use atlas_core::model::PackageFormat;
+use atlas_core::model::{App, PackageFormat};
+use atlas_core::search::Query;
 use atlas_core::store;
 
 use args::{Args, Command, Source};
@@ -231,6 +232,34 @@ impl Cli {
             self.term.note(&text);
         }
         Ok((loaded, stats))
+    }
+
+    /// Like [`Self::load`], and also has the distribution's packages with
+    /// exactly these names, which the catalog leaves out if they are no apps.
+    async fn load_with(&self, names: &[String]) -> Result<Loaded, Failure> {
+        let (mut loaded, _) = self.load().await?;
+        let format = atlas_core::backends::native_format()
+            .filter(|f| self.config.formats.is_enabled(*f))
+            .filter(|f| self.args.format().is_none_or(|wanted| wanted == *f));
+        let Some(format) = format else {
+            return Ok(loaded);
+        };
+        let backend = backend_for(&store::create_backends(&self.config), format)?;
+        for name in names {
+            let query = Query {
+                format: None,
+                text: name,
+            };
+            if catalog::unlisted_name(&loaded.apps, query, format).is_none() {
+                continue;
+            }
+            match backend.find(name).await {
+                Ok(Some(package)) => loaded.apps.push(App::from_package(package)),
+                Ok(None) => {}
+                Err(e) => self.term.note(&e.to_string()),
+            }
+        }
+        Ok(loaded)
     }
 
     fn manager(&self) -> Result<Arc<AppImageManager>, Failure> {

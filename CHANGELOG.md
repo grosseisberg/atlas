@@ -6,6 +6,25 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.63.0] - 2026-12-28
+### Added
+- Libraries and similar packages of the distribution can be found by their full name, in the
+  window and on the command line, for example `fuse-libs` on Fedora or `libfuse2t64` on Ubuntu.
+  Other searches stay free of them.
+- Atlas reopens by itself after it was updated from its window, once nothing else is running.
+
+### Changed
+- The command line marks verified publishers with ✓ instead of the word "verified".
+- The Fedora package file is named like the Debian one, `atlas_0.63.0-1_x86_64.rpm`. The
+  installed package is still called `atlas-store`.
+- The Updates page only says that everything is up to date, without a second line.
+- Checking for updates waits less for the release server of Atlas. On Fedora the check still
+  takes longer when the package lists are out of date and have to be downloaded.
+
+### Fixed
+- The mark of verified publishers was missing on Fedora and other systems with the Adwaita icons.
+- Command line tools have the same icon on every system.
+
 ## [0.62.0] - 2026-12-26
 ### Added
 - "Install Updates Automatically" in the preferences, off by default. Atlas then updates apps,

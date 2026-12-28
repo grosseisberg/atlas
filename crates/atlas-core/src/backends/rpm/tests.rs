@@ -279,3 +279,30 @@ fn filter_sample() {
     families.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
     println!("{families:?}");
 }
+
+#[test]
+fn full_names_find_hidden_packages() {
+    let (_dir, backend) = fixture();
+    let list = [pk("fuse-libs;2.9.9-1;x86_64;fedora", "FUSE v2 libraries")];
+    assert!(backend.build_catalog(&list, &[]).is_empty());
+    let found = backend.describe("fuse-libs", &list, &[]).unwrap();
+    assert!(found.hidden && found.bare && found.verified);
+    assert_eq!(found.state, InstallState::NotInstalled);
+    assert!(backend.describe("fuse", &list, &[]).is_none());
+
+    let htop = [pk("htop;3.5-1.fc45;x86_64;installed", "Process viewer")];
+    let htop = backend.describe("htop", &htop, &records()).unwrap();
+    assert!(!htop.hidden && htop.state.is_installed());
+}
+
+/// Run on Fedora with `cargo test -p atlas-core -- --ignored --nocapture live_rpm_find`.
+#[tokio::test]
+#[ignore = "needs Fedora with PackageKit"]
+async fn live_rpm_find() {
+    let backend = RpmBackend::new();
+    let start = std::time::Instant::now();
+    let found = backend.find("fuse-libs").await.unwrap().unwrap();
+    println!("{found:?} in {:?}", start.elapsed());
+    assert!(found.hidden && found.verified);
+    assert!(backend.find("no-such-package").await.unwrap().is_none());
+}

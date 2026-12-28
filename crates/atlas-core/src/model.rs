@@ -211,6 +211,10 @@ pub struct Package {
     /// library or a command line tool): search only matches its name.
     #[serde(default)]
     pub bare: bool,
+    /// Left out of the catalog, e.g. a library: only its full name finds it
+    /// (`Backend::find`).
+    #[serde(default)]
+    pub hidden: bool,
     /// Installed on the user's request: for APT, neither pulled in as a
     /// dependency nor part of the base system. Lets the installed page list
     /// bare programs the user chose (e.g. `fastfetch`) but not the rest.
@@ -244,6 +248,7 @@ impl Package {
             state: InstallState::NotInstalled,
             system: false,
             bare: false,
+            hidden: false,
             manual: false,
         }
     }

@@ -61,6 +61,15 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.63.0" date="2026-12-28">
+      <description>
+        <ul>
+          <li>Atlas reopens by itself after it was updated, so you always use the new version.</li>
+          <li>Type the full name of a library, such as fuse-libs, to find and install it.</li>
+          <li>Fedora shows verified publishers and the icon of command line tools like other systems do.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.62.0" date="2026-12-26">
       <description>
         <p>You decide when your computer is updated.</p>

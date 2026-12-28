@@ -216,7 +216,7 @@ Name=Other
     fn apply_fills_bare_package() {
         let mut package = Package::new(crate::model::PackageFormat::Apt, "atlas", "atlas");
         package.bare = true;
-        package.icon = Some(Icon::Themed(super::super::TERMINAL_ICON.into()));
+        package.icon = Some(Icon::Themed(crate::backends::TERMINAL_ICON.into()));
         LocalApp {
             name: "Atlas".into(),
             icon: Some(Icon::Themed("io.github.grosseisberg.Atlas".into())),
