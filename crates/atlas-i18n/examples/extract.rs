@@ -77,7 +77,7 @@ fn collect(file: &str, stream: TokenStream, entries: &mut Vec<POEntry>) {
 fn render(entries: Vec<POEntry>) -> String {
     let mut pot = POFile::new(Default::default());
     pot.header = Some(
-        "Translations template for Atlas.\nCopyright (C) 2026 Atlas contributors\nDistributed under the same license as Atlas.".into(),
+        "Translations template for Atlas.\nCopyright (C) 2026-2027 Atlas contributors\nDistributed under the same license as Atlas.".into(),
     );
     pot.metadata = [
         (

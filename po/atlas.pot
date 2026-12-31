@@ -1,5 +1,5 @@
 # Translations template for Atlas.
-# Copyright (C) 2026 Atlas contributors
+# Copyright (C) 2026-2027 Atlas contributors
 # Distributed under the same license as Atlas.
 msgid ""
 msgstr ""

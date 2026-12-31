@@ -2728,7 +2728,7 @@ fn about_dialog() -> adw::AboutDialog {
         .website("https://github.com/grosseisberg/atlas")
         .issue_url("https://github.com/grosseisberg/atlas/issues")
         .developer_name("Grosseisberg")
-        .copyright("© 2026 Grosseisberg and Atlas contributors")
+        .copyright("© 2026–2027 Grosseisberg and Atlas contributors")
         .license_type(gtk::License::Gpl30)
         .build();
     // Only the packages carry this file; a source build has no such section.

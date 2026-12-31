@@ -1,5 +1,5 @@
 # Italian translations for Atlas.
-# Copyright (C) 2026 Atlas contributors
+# Copyright (C) 2026-2027 Atlas contributors
 # This file is distributed under the same license as the Atlas project.
 # Atlas contributors, 2026.
 #

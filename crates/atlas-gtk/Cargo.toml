@@ -34,7 +34,7 @@ dev-screenshot = []
 [package.metadata.deb]
 name = "atlas"
 maintainer = "Grosseisberg <grosseisberg@users.noreply.github.com>"
-copyright = "2026, Grosseisberg and Atlas contributors"
+copyright = "2026-2027, Grosseisberg and Atlas contributors"
 license-file = ["../../LICENSE", "0"]
 extended-description = """\
 A minimalist, fast app store for Linux. Atlas shows apps from Flatpak, Snap and APT \
